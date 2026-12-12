@@ -1,0 +1,161 @@
+# Elementor globalne varijable i klase
+
+Popis stanja na WordPress stranici (`codupo.virtualant.hr`), dohvaćen 12. 12. 2026. preko Novamire (`elementor://global-variables`, `elementor://global-classes`, samo čitanje). Ažuriraj ovu datoteku svaki put kad se doda nova globalna varijabla ili klasa - ne izlistavaj ponovno sve preko Novamire, samo dopiši novu stavku.
+
+## Varijable (119 ukupno, sve iz `:root` su pokrivene)
+
+Provjereno grep-om nad `css/styles.css` `:root` blokom: svih 119 tokena ima odgovarajuću Elementor globalnu varijablu, nijedan ne nedostaje.
+
+Format: `naziv | vrijednost | :root token`
+
+Boje:
+- `c-teal | #308681 | --c-teal`
+- `c-teal-dark | #23655F | --c-teal-dark`
+- `c-teal-tint | #E3F0EE | --c-teal-tint`
+- `c-ink | #0D2928 | --c-ink`
+- `c-ink-soft | #143836 | --c-ink-soft`
+- `c-charcoal | #2B2A29 | --c-charcoal`
+- `c-text | #3D4846 | --c-text`
+- `c-muted | #66726F | --c-muted`
+- `c-line | #DAE4E2 | --c-line`
+- `c-bg | #FFFFFF | --c-bg`
+- `c-bg-soft | #F2F6F5 | --c-bg-soft`
+- `c-gold | #C9A227 | --c-gold`
+- `c-white | #FFFFFF | --c-white`
+- `c-white-80 | rgba(255,255,255,0.8) | --c-white-80`
+- `c-white-60 | rgba(255,255,255,0.6) | --c-white-60`
+- `c-white-20 | rgba(255,255,255,0.2) | --c-white-20`
+- `c-white-10 | rgba(255,255,255,0.1) | --c-white-10`
+- `c-overlay-start | rgba(9,32,31,0.94) | --c-overlay-start`
+- `c-overlay-end | rgba(9,32,31,0.55) | --c-overlay-end`
+- `c-shadow | rgba(13,41,40,0.08) | --c-shadow`
+- `c-shadow-strong | rgba(13,41,40,0.18) | --c-shadow-strong`
+
+Fontovi i tipografija:
+- `f-head | Barlow Semi Condensed | --f-head`
+- `f-body | Barlow | --f-body`
+- `fs-xs | 0.8125rem | --fs-xs`
+- `fs-sm | 0.9375rem | --fs-sm`
+- `fs-base | 1.0625rem | --fs-base`
+- `fs-md | 1.1875rem | --fs-md`
+- `fs-lg | 1.375rem | --fs-lg`
+- `fs-xl | 1.75rem | --fs-xl`
+- `fs-2xl | 2.625rem | --fs-2xl`
+- `fs-stat | 2.5rem | --fs-stat`
+- `fs-hero | 3.75rem | --fs-hero`
+- `fw-regular | 400 | --fw-regular`
+- `fw-medium | 500 | --fw-medium`
+- `fw-semibold | 600 | --fw-semibold`
+- `fw-bold | 700 | --fw-bold`
+- `lh-tight | 1.1 | --lh-tight`
+- `lh-snug | 1.3 | --lh-snug`
+- `lh-body | 1.65 | --lh-body`
+- `ls-wide | 0.12em | --ls-wide`
+- `ls-normal | 0px | --ls-normal`
+
+Razmaci i raspored:
+- `sp-0` do `sp-11 | 0 do 6.5rem (skala) | --sp-0...--sp-11`
+- `container | 76rem | --container`
+- `gutter | 2rem | --gutter`
+- `section-y | 6.5rem | --section-y`
+- `hero-y | 8rem | --hero-y`
+- `page-hero-y | 3.5rem | --page-hero-y`
+- `header-logo-h | 3rem | --header-logo-h`
+- `footer-logo-h | 2.75rem | --footer-logo-h`
+- `card-basis | 15rem | --card-basis`
+- `card-basis-wide | 21rem | --card-basis-wide`
+- `card-basis-duo | 32rem | --card-basis-duo`
+- `card-scroll-w | 100% | --card-scroll-w`
+- `post-basis | 20rem | --post-basis`
+- `step-basis | 13rem | --step-basis`
+- `hero-content-w | 40rem | --hero-content-w`
+- `hero-card-w | 22rem | --hero-card-w`
+- `lead-w | 42rem | --lead-w`
+- `split-media-basis | 30rem | --split-media-basis`
+- `split-content-basis | 28rem | --split-content-basis`
+- `service-basis | 16rem | --service-basis`
+- `event-date-w | 4.5rem | --event-date-w`
+- `inhouse-basis | 22rem | --inhouse-basis`
+- `inhouse-photo-h | 12rem | --inhouse-photo-h`
+- `post-image-h | 12.5rem | --post-image-h`
+- `portrait-h | 36rem | --portrait-h`
+- `media-h | 26rem | --media-h`
+- `media-tall-h | 34rem | --media-tall-h`
+- `book-w | 4.5rem | --book-w`
+- `book-w-lg | 9rem | --book-w-lg`
+- `badge-w | 4.5rem | --badge-w`
+- `stat-basis | 8rem | --stat-basis`
+- `stat-basis-sm | 4.5rem | --stat-basis-sm`
+- `value-basis | 9rem | --value-basis`
+- `spotlight-h | 22rem | --spotlight-h`
+- `spotlight-lift | 0.625rem | --spotlight-lift`
+- `dot | 0.4rem | --dot`
+- `nav-btn | 2.75rem | --nav-btn`
+- `nav-input-w | 14rem | --nav-input-w`
+- `progress-h | 0.25rem | --progress-h`
+- `textarea-h | 8rem | --textarea-h`
+- `mark-w | 1.75rem | --mark-w`
+- `mark-h | 0.125rem | --mark-h`
+- `bar-w | 2.5rem | --bar-w`
+- `bar-h | 0.1875rem | --bar-h`
+- `icon-sm | 1rem | --icon-sm`
+- `icon-md | 1.5rem | --icon-md`
+- `icon-lg | 1.75rem | --icon-lg`
+- `icon-xl | 2.25rem | --icon-xl`
+- `icon-tile | 3.5rem | --icon-tile`
+- `icon-tile-lg | 5.5rem | --icon-tile-lg`
+- `border | 1px | --border`
+- `border-strong | 2px | --border-strong`
+- `radius-sm | 0.375rem | --radius-sm`
+- `radius | 0.75rem | --radius`
+- `radius-lg | 1.25rem | --radius-lg`
+- `radius-pill | 999px | --radius-pill`
+- `shadow-y | 0.75rem | --shadow-y`
+- `shadow-blur | 2rem | --shadow-blur`
+- `shadow-y-lg | 1.5rem | --shadow-y-lg`
+- `shadow-blur-lg | 3rem | --shadow-blur-lg`
+- `full | 100% | --full`
+- `half | 50% | --half`
+- `zero | 0px | --zero`
+- `viewport-h | 100vh | --viewport-h`
+- `stroke | 1.75 | --stroke`
+- `z-header | 50 | --z-header`
+- `t-fast | 0.18s | --t-fast`
+
+## Klase (115, trenutno samo Naslovna + header/footer - vidi napomenu)
+
+**Napomena:** ove klase pokrivaju samo ono što Naslovna stranica i header/footer site parts stvarno koriste (odluka iz prvog WordPress kruga - vidi `docs/WORDPRESS.md`). Ne pokrivaju cijelu tablicu uzoraka iz `docs/STATIC.md` - za svaku novu stranicu provjeri ovaj popis prije stvaranja nove klase, i dopiši novu stavku kad napraviš novu klasu.
+
+Naziv (= isti naziv kao statična CSS klasa, bez točke):
+
+Sekcije i naslovi: `eyebrow`, `eyebrow-light`, `eyebrow-mark`, `section-title`, `section-title-light`, `section-lead`, `body-text`, `text-light`, `section`, `section-soft`, `section-head`, `section-head-center`, `section-head-row`
+
+Gumbi i poveznice: `button-primary`, `button-outline`, `button-ghost`, `button-light`, `button-row`, `link-arrow`, `link-arrow-mark`, `button-fill`, `button-fill-icon`
+
+Dvostupčani raspored: `split`, `split-start`, `split-media`, `split-content`, `media-photo`, `media-tall`, `block-stack`
+
+Kartice: `card-row`, `card-solution`, `card-basis`, `card-basis-wide`, `icon-tile`, `card-label`, `card-kicker`, `card-title`, `card-text`
+
+Usluge: `service-list`, `service-item`, `service-num`, `service-body`, `service-title`, `service-text`
+
+Edukacije: `event-list`, `card-event`, `event-date`, `event-day`, `event-month`, `event-body`, `event-tag`, `event-title`, `event-meta`
+
+In-house i proof: `inhouse-card`, `inhouse-photo`, `inhouse-body`, `inhouse-title`, `inhouse-text`, `proof`, `stat-row`, `stat-item`, `stat-number`, `stat-label`
+
+Konferencija i meta: `conference`, `meta-list`, `meta-item`, `meta-dot`
+
+Blog: `card-post`, `post-image`, `post-body`, `post-meta`, `post-cat`, `post-date`, `post-title`
+
+CTA: `cta-band`, `cta-inner`, `cta-text`
+
+Header: `topbar`, `topbar-inner`, `topbar-group`, `topbar-item`, `lang-switch`, `lang-current`, `lang-divider`, `lang-link`, `navbar`, `navbar-inner`, `brand`, `brand-logo`, `nav-cta`
+
+Footer: `footer-main`, `footer-inner`, `footer-about`, `footer-logo-tile`, `footer-logo`, `footer-text`, `newsletter`, `newsletter-label`, `newsletter-row`, `field-input`, `newsletter-input`, `footer-col`, `footer-heading`, `footer-link`, `footer-line`, `footer-bottom`, `footer-bottom-inner`, `footer-bottom-links`, `footer-small`, `footer-small-link`
+
+Hero (Naslovna, carousel zamjena za slider - vidi `docs/WORDPRESS.md`): `hero-content`, `hero-title`, `hero-lead`, `hero-inner`, `hero-slide-base`, `hero-arrow-btn`, `hero-dot`
+
+Ostalo: `container`, `icon-sm`, `icon-lg`, `mockup-tag`
+
+## Nedostaju (za buduće stranice)
+
+Klase iz `docs/STATIC.md` tablice uzoraka koje JOŠ nemaju Elementor globalnu klasu (trebat će ih kad se te stranice grade u WordPressu): `faq-list`/`faq-item`/`faq-question`/`faq-icon`/`faq-answer`, `card-row-duo`, `card-row-scroll`, `card-soon`/`badge-soon`, `page-hero` i svi `.page-hero-*` modifikatori, `breadcrumb`, `tool-visual`, `compare-table`/`compare-row`, `month-heading`, `mockup-form`/`mockup-field`/`mockup-label`/`mockup-input`/`mockup-textarea`/`mockup-check-row`/`mockup-consent`, `search-row`, `form-card`, `link-plain`, `tag-row`/`tag`/`chip-row`/`chip`, `bio-more*`, `book-feature*`, `card-spotlight*` (hover efekt - u WP build-u pojednostavljen bez fotke, vidi `docs/WORDPRESS.md`).
