@@ -51,10 +51,10 @@ Fontovi i tipografija:
 - `lh-snug | 1.3 | --lh-snug`
 - `lh-body | 1.65 | --lh-body`
 - `ls-wide | 0.12em | --ls-wide`
-- `ls-normal | 0px | --ls-normal`
+- `ls-normal | 0px | --ls-normal` (ispravljeno 12. 12. 2026., bilo pokvareno kao string `"px"`)
 
 Razmaci i raspored:
-- `sp-0` do `sp-11 | 0 do 6.5rem (skala) | --sp-0...--sp-11`
+- `sp-0` do `sp-11 | 0 do 6.5rem (skala) | --sp-0...--sp-11` (`sp-0` ispravljen 12. 12. 2026., bio pokvaren kao string `"px"`)
 - `container | 76rem | --container`
 - `gutter | 2rem | --gutter`
 - `section-y | 6.5rem | --section-y`
@@ -116,13 +116,13 @@ Razmaci i raspored:
 - `shadow-blur-lg | 3rem | --shadow-blur-lg`
 - `full | 100% | --full`
 - `half | 50% | --half`
-- `zero | 0px | --zero`
+- `zero | 0px | --zero` (ispravljeno 12. 12. 2026., bilo pokvareno kao string `"px"` - vidi `docs/WORDPRESS.md` "Ključni tehnički nalaz")
 - `viewport-h | 100vh | --viewport-h`
 - `stroke | 1.75 | --stroke`
 - `z-header | 50 | --z-header`
 - `t-fast | 0.18s | --t-fast`
 
-## Klase (115, trenutno samo Naslovna + header/footer - vidi napomenu)
+## Klase (117, trenutno samo Naslovna + header/footer - vidi napomenu)
 
 **Napomena:** ove klase pokrivaju samo ono što Naslovna stranica i header/footer site parts stvarno koriste (odluka iz prvog WordPress kruga - vidi `docs/WORDPRESS.md`). Ne pokrivaju cijelu tablicu uzoraka iz `docs/STATIC.md` - za svaku novu stranicu provjeri ovaj popis prije stvaranja nove klase, i dopiši novu stavku kad napraviš novu klasu.
 
@@ -134,7 +134,7 @@ Gumbi i poveznice: `button-primary`, `button-outline`, `button-ghost`, `button-l
 
 Dvostupčani raspored: `split`, `split-start`, `split-media`, `split-content`, `media-photo`, `media-tall`, `block-stack`
 
-Kartice: `card-row`, `card-solution`, `card-basis`, `card-basis-wide`, `icon-tile`, `card-label`, `card-kicker`, `card-title`, `card-text`
+Kartice: `card-row`, `card-solution`, `card-basis`, `card-basis-wide`, `icon-tile`, `card-label`, `card-kicker`, `card-title`, `card-text`, `card-spotlight`, `card-spotlight-icon` (dodano 12. 12. 2026. za hover efekt sekcije 2 Naslovne - fotka u pozadini, bijeli tekst/ikona/obrub, gumb se puni bojom; vidi `docs/WORDPRESS.md`)
 
 Usluge: `service-list`, `service-item`, `service-num`, `service-body`, `service-title`, `service-text`
 
@@ -152,10 +152,10 @@ Header: `topbar`, `topbar-inner`, `topbar-group`, `topbar-item`, `lang-switch`, 
 
 Footer: `footer-main`, `footer-inner`, `footer-about`, `footer-logo-tile`, `footer-logo`, `footer-text`, `newsletter`, `newsletter-label`, `newsletter-row`, `field-input`, `newsletter-input`, `footer-col`, `footer-heading`, `footer-link`, `footer-line`, `footer-bottom`, `footer-bottom-inner`, `footer-bottom-links`, `footer-small`, `footer-small-link`
 
-Hero (Naslovna, carousel zamjena za slider - vidi `docs/WORDPRESS.md`): `hero-content`, `hero-title`, `hero-lead`, `hero-inner`, `hero-slide-base`, `hero-arrow-btn`, `hero-dot`
+Hero (Naslovna, carousel zamjena za slider - vidi `docs/WORDPRESS.md`): `hero-content` (12. 12. 2026.: `max-width` lokalno prebačen na `56rem`, samo na ovoj klasi - dijeljena varijabla `--hero-content-w` ostaje `40rem` jer je koristi i `page-hero-inner` za buduće stranice), `hero-title` (12. 12. 2026.: `font-size` prebačen s `var(--fs-hero)` na `var(--fs-2xl)` radi 2 retka na svim sloganima - `--fs-hero` sad nigdje nije u uporabi), `hero-lead`, `hero-inner`, `hero-slide-base`, `hero-arrow-btn`, `hero-dot`
 
-Ostalo: `container`, `icon-sm`, `icon-lg`, `mockup-tag`
+Ostalo: `container`, `icon-sm`, `icon-lg`, `mockup-tag`, `flex-column` (WP-only tehnička klasa, `flex-direction:column;`, bez gapa - nema ekvivalent u statičnom CSS-u, vidi `docs/WORDPRESS.md` "Ključni tehnički nalaz")
 
 ## Nedostaju (za buduće stranice)
 
-Klase iz `docs/STATIC.md` tablice uzoraka koje JOŠ nemaju Elementor globalnu klasu (trebat će ih kad se te stranice grade u WordPressu): `faq-list`/`faq-item`/`faq-question`/`faq-icon`/`faq-answer`, `card-row-duo`, `card-row-scroll`, `card-soon`/`badge-soon`, `page-hero` i svi `.page-hero-*` modifikatori, `breadcrumb`, `tool-visual`, `compare-table`/`compare-row`, `month-heading`, `mockup-form`/`mockup-field`/`mockup-label`/`mockup-input`/`mockup-textarea`/`mockup-check-row`/`mockup-consent`, `search-row`, `form-card`, `link-plain`, `tag-row`/`tag`/`chip-row`/`chip`, `bio-more*`, `book-feature*`, `card-spotlight*` (hover efekt - u WP build-u pojednostavljen bez fotke, vidi `docs/WORDPRESS.md`).
+Klase iz `docs/STATIC.md` tablice uzoraka koje JOŠ nemaju Elementor globalnu klasu (trebat će ih kad se te stranice grade u WordPressu): `faq-list`/`faq-item`/`faq-question`/`faq-icon`/`faq-answer`, `card-row-duo`, `card-row-scroll`, `card-soon`/`badge-soon`, `page-hero` i svi `.page-hero-*` modifikatori, `breadcrumb`, `tool-visual`, `compare-table`/`compare-row`, `month-heading`, `mockup-form`/`mockup-field`/`mockup-label`/`mockup-input`/`mockup-textarea`/`mockup-check-row`/`mockup-consent`, `search-row`, `form-card`, `link-plain`, `tag-row`/`tag`/`chip-row`/`chip`, `bio-more*`, `book-feature*`.
