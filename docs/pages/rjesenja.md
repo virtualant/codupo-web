@@ -1,6 +1,6 @@
 # Rješenja (`rjesenja.html`)
 
-Status: gotovo (verzija 2).
+Status: gotovo (verzija 2) u statičnoj verziji. **U WordPressu izrađeno i objavljeno 15. 12. 2026. (post 369) - vidi `docs/WORDPRESS.md`.**
 
 Izvor teksta: `/Users/jure/Documents/Projects/Codupo/tekstovi/CODUPO_Rjesenja_web_tekstovi_i_dizajn.docx`.
 

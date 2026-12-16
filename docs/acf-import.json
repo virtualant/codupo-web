@@ -1,0 +1,708 @@
+[
+    {
+        "key": "post_type_edukacija",
+        "title": "Edukacije",
+        "menu_order": 0,
+        "active": true,
+        "post_type": "edukacija",
+        "advanced_configuration": 1,
+        "labels": {
+            "name": "Edukacije",
+            "singular_name": "Edukacija",
+            "menu_name": "Edukacije",
+            "add_new": "Dodaj novu",
+            "add_new_item": "Dodaj novu edukaciju",
+            "edit_item": "Uredi edukaciju",
+            "new_item": "Nova edukacija",
+            "view_item": "Pregledaj edukaciju",
+            "view_items": "Pregledaj edukacije",
+            "search_items": "Pretraži edukacije",
+            "not_found": "Nije pronađeno",
+            "not_found_in_trash": "Nije pronađeno u košu",
+            "all_items": "Sve edukacije",
+            "archives": "Arhiva edukacija",
+            "attributes": "Atributi edukacije",
+            "insert_into_item": "Umetni u edukaciju",
+            "uploaded_to_this_item": "Učitano u ovu edukaciju",
+            "featured_image": "Istaknuta slika",
+            "set_featured_image": "Postavi istaknutu sliku",
+            "remove_featured_image": "Ukloni istaknutu sliku",
+            "use_featured_image": "Koristi kao istaknutu sliku"
+        },
+        "description": "Programi edukacija: Usklađenost, Akademija, Certifikacijski programi, In-house. Glavni opis ide u standardni sadržaj posta (post_content) radi pretrage. Svaki program ima vlastiti pojedinačni URL (/edukacija/%postname%/), ali bez zbirne arhive (has_archive isključen - pregledne stranice po kategoriji grade se kao zasebne Elementor Loop Grid stranice, ne nativna CPT arhiva).",
+        "public": true,
+        "hierarchical": false,
+        "exclude_from_search": false,
+        "publicly_queryable": true,
+        "show_ui": true,
+        "show_in_menu": true,
+        "show_in_admin_bar": true,
+        "show_in_nav_menus": true,
+        "show_in_rest": true,
+        "rest_base": "edukacija",
+        "rest_namespace": "wp/v2",
+        "menu_position": 20,
+        "menu_icon": {
+            "type": "dashicons",
+            "value": "dashicons-welcome-learn-more"
+        },
+        "supports": ["title", "editor", "thumbnail"],
+        "taxonomies": ["kategorija-edukacije", "certifikacijsko-podrucje"],
+        "has_archive": false,
+        "rewrite": {
+            "permalink_rewrite": "custom_permalink",
+            "with_front": "0",
+            "feeds": "0",
+            "pages": "1",
+            "permalink_structure": "edukacija/%postname%"
+        },
+        "query_var": "query_var",
+        "query_var_string": "edukacija",
+        "can_export": true,
+        "delete_with_user": false
+    },
+    {
+        "key": "post_type_termin",
+        "title": "Termini",
+        "menu_order": 1,
+        "active": true,
+        "post_type": "termin",
+        "advanced_configuration": 1,
+        "labels": {
+            "name": "Termini",
+            "singular_name": "Termin",
+            "menu_name": "Termini",
+            "add_new": "Dodaj novi",
+            "add_new_item": "Dodaj novi termin",
+            "edit_item": "Uredi termin",
+            "new_item": "Novi termin",
+            "view_item": "Pregledaj termin",
+            "search_items": "Pretraži termine",
+            "not_found": "Nije pronađeno",
+            "all_items": "Svi termini"
+        },
+        "description": "Pojedinačni termini edukacija (datum/vrijeme/jezik/status) - javan radi Elementor Pro Loop Grid upita (kalendar, \"termini\" sekcija na stranici edukacije), ali isključen iz pretrage i bez vlastite pojedinačne stranice (no_permalink). Zamjenjuje termini-repeater jer besplatni ACF nema Repeater.",
+        "public": true,
+        "hierarchical": false,
+        "exclude_from_search": true,
+        "publicly_queryable": true,
+        "show_ui": true,
+        "show_in_menu": true,
+        "show_in_admin_bar": false,
+        "show_in_nav_menus": true,
+        "show_in_rest": true,
+        "rest_base": "termin",
+        "rest_namespace": "wp/v2",
+        "menu_position": 21,
+        "menu_icon": {
+            "type": "dashicons",
+            "value": "dashicons-calendar-alt"
+        },
+        "supports": ["title"],
+        "taxonomies": ["kategorija-edukacije"],
+        "has_archive": false,
+        "rewrite": {
+            "permalink_rewrite": "no_permalink"
+        },
+        "query_var": "none",
+        "can_export": true,
+        "delete_with_user": false
+    },
+    {
+        "key": "post_type_predavac",
+        "title": "Predavači",
+        "menu_order": 2,
+        "active": true,
+        "post_type": "predavac",
+        "advanced_configuration": 1,
+        "labels": {
+            "name": "Predavači",
+            "singular_name": "Predavač",
+            "menu_name": "Predavači",
+            "add_new": "Dodaj novog",
+            "add_new_item": "Dodaj novog predavača",
+            "edit_item": "Uredi predavača",
+            "new_item": "Novi predavač",
+            "view_item": "Pregledaj predavača",
+            "search_items": "Pretraži predavače",
+            "not_found": "Nije pronađeno",
+            "all_items": "Svi predavači"
+        },
+        "description": "Predavači edukacija - ime, titula, funkcija, fotografija, biografija. Zaseban, javan CPT radi ponovne upotrebe istog predavača na više edukacija.",
+        "public": true,
+        "hierarchical": false,
+        "exclude_from_search": false,
+        "publicly_queryable": true,
+        "show_ui": true,
+        "show_in_menu": true,
+        "show_in_admin_bar": true,
+        "show_in_nav_menus": true,
+        "show_in_rest": true,
+        "rest_base": "predavac",
+        "rest_namespace": "wp/v2",
+        "menu_position": 22,
+        "menu_icon": {
+            "type": "dashicons",
+            "value": "dashicons-businessperson"
+        },
+        "supports": ["title", "thumbnail"],
+        "taxonomies": [],
+        "has_archive": false,
+        "rewrite": {
+            "permalink_rewrite": "custom_permalink",
+            "with_front": "0",
+            "permalink_structure": "predavac/%postname%"
+        },
+        "query_var": "query_var",
+        "query_var_string": "predavac",
+        "can_export": true,
+        "delete_with_user": false
+    },
+    {
+        "key": "taxonomy_kategorija_edukacije",
+        "title": "Kategorija edukacije",
+        "taxonomy": "kategorija-edukacije",
+        "object_type": ["edukacija", "termin"],
+        "hierarchical": 1,
+        "labels": {
+            "name": "Kategorije edukacije",
+            "singular_name": "Kategorija edukacije",
+            "menu_name": "Kategorija edukacije",
+            "all_items": "Sve kategorije",
+            "edit_item": "Uredi kategoriju",
+            "view_item": "Pregledaj kategoriju",
+            "update_item": "Ažuriraj kategoriju",
+            "add_new_item": "Dodaj novu kategoriju",
+            "new_item_name": "Naziv nove kategorije",
+            "search_items": "Pretraži kategorije",
+            "not_found": "Nije pronađeno"
+        },
+        "description": "Glavna grupa programa. Na Terminu samo radi izravnog Loop Grid filtriranja kalendara po kategoriji bez obilaska preko povezane Edukacije - postavlja se automatski kroz planirani sync snippet (korak 5 izgradnje, još nenapisan), ne ručno.",
+        "public": true,
+        "publicly_queryable": true,
+        "show_ui": true,
+        "show_in_menu": true,
+        "show_in_nav_menus": true,
+        "show_tagcloud": false,
+        "show_in_quick_edit": true,
+        "show_admin_column": true,
+        "show_in_rest": true,
+        "rest_base": "kategorija-edukacije",
+        "rest_namespace": "wp/v2",
+        "query_var": "query_var",
+        "query_var_name": "kategorija-edukacije",
+        "rewrite": {
+            "with_front": "0",
+            "hierarchical": "0",
+            "slug": "kategorija-edukacije"
+        },
+        "sort": 0,
+        "active": true,
+        "napomena_termini": "Termi dodani 16. 12. 2026. preko Novamire nakon uvoza (ne kroz ovaj JSON): Usklađenost (term_id 5), Akademija usklađenosti (6), Certifikacijski programi (7), In-house (8)."
+    },
+    {
+        "key": "taxonomy_certifikacijsko_podrucje",
+        "title": "Certifikacijsko područje",
+        "taxonomy": "certifikacijsko-podrucje",
+        "object_type": ["edukacija"],
+        "hierarchical": 0,
+        "labels": {
+            "name": "Certifikacijska područja",
+            "singular_name": "Certifikacijsko područje",
+            "menu_name": "Certifikacijsko područje",
+            "all_items": "Sva područja",
+            "edit_item": "Uredi područje",
+            "view_item": "Pregledaj područje",
+            "update_item": "Ažuriraj područje",
+            "add_new_item": "Dodaj novo područje",
+            "new_item_name": "Naziv novog područja",
+            "search_items": "Pretraži područja",
+            "not_found": "Nije pronađeno"
+        },
+        "description": "Samo za Certifikacijske programe. Zamjenjuje ranije predloženo ACF select polje (odluka 16. 12. 2026.).",
+        "public": true,
+        "publicly_queryable": true,
+        "show_ui": true,
+        "show_in_menu": true,
+        "show_in_nav_menus": false,
+        "show_tagcloud": false,
+        "show_in_quick_edit": true,
+        "show_admin_column": true,
+        "show_in_rest": true,
+        "rest_base": "certifikacijsko-podrucje",
+        "rest_namespace": "wp/v2",
+        "query_var": "query_var",
+        "query_var_name": "certifikacijsko-podrucje",
+        "rewrite": {
+            "with_front": "0",
+            "hierarchical": "0",
+            "slug": "certifikacijsko-podrucje"
+        },
+        "sort": 0,
+        "active": true,
+        "napomena_termini": "Termi dodani 16. 12. 2026. preko Novamire nakon uvoza (ne kroz ovaj JSON): ISO 37301 (term_id 9), ISO 37001 (10), ISO 31000 (11), GDPR / DPO (12)."
+    },
+    {
+        "key": "group_edukacija_osnovno",
+        "title": "Edukacija - osnovno",
+        "show_in_rest": 1,
+        "fields": [
+            {
+                "key": "field_edukacija_opis_kratki",
+                "label": "Kratki opis (za karticu)",
+                "name": "opis_kratki",
+                "type": "textarea",
+                "instructions": "Prikazuje se na kartici/Loop Item u pregledima. Glavni (dugi) opis ide u sadržaj posta ispod, ne ovdje.",
+                "required": 1,
+                "rows": 3
+            },
+            {
+                "key": "field_edukacija_oznaka_tag",
+                "label": "Oznaka/tag na kartici",
+                "name": "oznaka_tag",
+                "type": "text",
+                "instructions": "npr. \"Državna poduzeća\"",
+                "required": 0
+            },
+            {
+                "key": "field_edukacija_program",
+                "label": "Program edukacije",
+                "name": "program",
+                "type": "wysiwyg",
+                "instructions": "Cjeline/teme kao lista. Obavezno za Usklađenost/Akademiju, neobavezno za Certifikacijske/In-house programe.",
+                "required": 0,
+                "tabs": "all",
+                "toolbar": "basic",
+                "media_upload": 0,
+                "delay": 0
+            },
+            {
+                "key": "field_edukacija_ciljana_publika",
+                "label": "Ciljana publika",
+                "name": "ciljana_publika",
+                "type": "wysiwyg",
+                "instructions": "Kome je edukacija namijenjena.",
+                "required": 1,
+                "tabs": "all",
+                "toolbar": "basic",
+                "media_upload": 0,
+                "delay": 0
+            },
+            {
+                "key": "field_edukacija_ishodi",
+                "label": "Ishodi učenja",
+                "name": "ishodi",
+                "type": "wysiwyg",
+                "instructions": "Kao lista.",
+                "required": 1,
+                "tabs": "all",
+                "toolbar": "basic",
+                "media_upload": 0,
+                "delay": 0
+            },
+            {
+                "key": "field_edukacija_format",
+                "label": "Format",
+                "name": "format",
+                "type": "select",
+                "instructions": "Obavezno osim za In-house.",
+                "required": 0,
+                "choices": {
+                    "online": "Online",
+                    "uzivo": "Uživo",
+                    "hibridno": "Hibridno"
+                },
+                "default_value": [],
+                "allow_null": 1,
+                "multiple": 0,
+                "ui": 1,
+                "return_format": "value"
+            },
+            {
+                "key": "field_edukacija_trajanje",
+                "label": "Trajanje",
+                "name": "trajanje",
+                "type": "text",
+                "instructions": "npr. \"4 sata, 9:00-13:00h\" ili \"2 dana\". Za In-house interna napomena, nije nužno prikazano.",
+                "required": 0,
+                "placeholder": "npr. 4 sata, 9:00-13:00h"
+            },
+            {
+                "key": "field_edukacija_cijena",
+                "label": "Cijena",
+                "name": "cijena",
+                "type": "number",
+                "instructions": "Obavezno osim za In-house. Zajednička za sve termine programa.",
+                "required": 0
+            },
+            {
+                "key": "field_edukacija_cijena_napomena",
+                "label": "Napomena uz cijenu",
+                "name": "cijena_napomena",
+                "type": "text",
+                "instructions": "npr. \"+ PDV\"",
+                "required": 0
+            },
+            {
+                "key": "field_edukacija_predavac",
+                "label": "Predavač(i)",
+                "name": "predavac",
+                "type": "relationship",
+                "instructions": "Neobavezno - in-house programi često nemaju javno navedenog predavača.",
+                "required": 0,
+                "post_type": ["predavac"],
+                "taxonomy": "",
+                "filters": ["search"],
+                "elements": ["featured_image"],
+                "min": 0,
+                "max": 0,
+                "return_format": "object"
+            },
+            {
+                "key": "field_edukacija_komentar_1",
+                "label": "Komentar polaznika 1",
+                "name": "komentar_1",
+                "type": "textarea",
+                "instructions": "Kratki anonimni citat. Ako je prazno, predložak ovaj redak u potpunosti skriva.",
+                "required": 0,
+                "rows": 3
+            },
+            {
+                "key": "field_edukacija_komentar_2",
+                "label": "Komentar polaznika 2",
+                "name": "komentar_2",
+                "type": "textarea",
+                "instructions": "Isto kao gore.",
+                "required": 0,
+                "rows": 3
+            },
+            {
+                "key": "field_edukacija_komentar_3",
+                "label": "Komentar polaznika 3",
+                "name": "komentar_3",
+                "type": "textarea",
+                "instructions": "Isto kao gore.",
+                "required": 0,
+                "rows": 3
+            },
+            {
+                "key": "field_edukacija_cta_tekst",
+                "label": "Tekst CTA gumba",
+                "name": "cta_tekst",
+                "type": "text",
+                "instructions": "Prazno = predložak koristi zadano: \"Prijava\" (Usklađenost/Akademija/Certifikacijski) ili \"Zatražite ponudu\" (In-house).",
+                "required": 0,
+                "placeholder": "Prijava"
+            },
+            {
+                "key": "field_edukacija_cta_url",
+                "label": "CTA odredište",
+                "name": "cta_url",
+                "type": "page_link",
+                "instructions": "Stranica/post na koji CTA gumb vodi (npr. obrazac prijave ili kontakt za In-house).",
+                "required": 0,
+                "post_type": [],
+                "taxonomy": [],
+                "allow_null": 1,
+                "allow_archives": 0,
+                "multiple": 0
+            }
+        ],
+        "location": [
+            [
+                {
+                    "param": "post_type",
+                    "operator": "==",
+                    "value": "edukacija"
+                }
+            ]
+        ],
+        "menu_order": 0,
+        "position": "normal",
+        "style": "default",
+        "label_placement": "top",
+        "instruction_placement": "label",
+        "hide_on_screen": "",
+        "active": true,
+        "description": "Zajednička polja za sve kategorije edukacija. Glavni opis/uvod piše se u standardni sadržaj posta iznad ovih polja, ne ovdje. In-house nema zasebnih DODATNIH polja (samo izuzeća termina/cijene/formata) pa ne treba zasebnu grupu - izuzeća su prikazana kroz Display Conditions na razini Elementor predloška."
+    },
+    {
+        "key": "group_edukacija_certifikacija",
+        "title": "Edukacija - certifikacija",
+        "show_in_rest": 1,
+        "fields": [
+            {
+                "key": "field_edukacija_naziv_vjerodajnice",
+                "label": "Naziv vjerodajnice",
+                "name": "naziv_vjerodajnice",
+                "type": "text",
+                "instructions": "npr. \"PECB certificirani ISO 37301 Compliance Management Systems - Lead Implementer\"",
+                "required": 1
+            },
+            {
+                "key": "field_edukacija_razina_certifikacije",
+                "label": "Razina",
+                "name": "razina_certifikacije",
+                "type": "select",
+                "required": 1,
+                "choices": {
+                    "lead_implementer": "Lead Implementer",
+                    "lead_auditor": "Lead Auditor",
+                    "foundation": "Foundation",
+                    "lead_risk_manager": "Lead Risk Manager",
+                    "certified_dpo": "Certified DPO",
+                    "gdpr_foundation": "GDPR Foundation"
+                },
+                "default_value": [],
+                "allow_null": 0,
+                "multiple": 0,
+                "ui": 1,
+                "return_format": "value"
+            },
+            {
+                "key": "field_edukacija_pecb_akreditacija",
+                "label": "PECB akreditacija",
+                "name": "pecb_akreditacija",
+                "type": "true_false",
+                "required": 0,
+                "default_value": 0,
+                "ui": 1
+            },
+            {
+                "key": "field_edukacija_jezik_materijala_ispita",
+                "label": "Jezik materijala i ispita",
+                "name": "jezik_materijala_ispita",
+                "type": "select",
+                "instructions": "Konstantno za program (za razliku od jezika predavanja, koji se razlikuje po terminu).",
+                "required": 1,
+                "choices": {
+                    "hr": "Hrvatski",
+                    "en": "Engleski"
+                },
+                "default_value": [],
+                "allow_null": 0,
+                "multiple": 0,
+                "ui": 1,
+                "return_format": "value"
+            },
+            {
+                "key": "field_edukacija_mjesto_ispita",
+                "label": "Mjesto polaganja ispita",
+                "name": "mjesto_ispita",
+                "type": "text",
+                "instructions": "npr. \"Zagreb ili online\"",
+                "required": 0
+            },
+            {
+                "key": "field_edukacija_cijena_ukljucuje",
+                "label": "Što cijena uključuje",
+                "name": "cijena_ukljucuje",
+                "type": "textarea",
+                "instructions": "Lista stavki, npr. materijali, ispit, certifikacija, održavanje certifikata.",
+                "required": 1,
+                "rows": 4
+            },
+            {
+                "key": "field_edukacija_brosura_pdf",
+                "label": "PDF brošura programa",
+                "name": "brosura_pdf",
+                "type": "file",
+                "required": 0,
+                "return_format": "array",
+                "library": "all",
+                "mime_types": "pdf"
+            }
+        ],
+        "location": [
+            [
+                {
+                    "param": "post_type",
+                    "operator": "==",
+                    "value": "edukacija"
+                },
+                {
+                    "param": "post_taxonomy",
+                    "operator": "==",
+                    "value": "kategorija-edukacije:certifikacijski-programi"
+                }
+            ]
+        ],
+        "menu_order": 1,
+        "position": "normal",
+        "style": "default",
+        "label_placement": "top",
+        "instruction_placement": "label",
+        "hide_on_screen": "",
+        "active": true,
+        "description": "Zasebna grupa, prikazuje se samo kad je Kategorija edukacije = Certifikacijski programi. Samo certifikacijsko područje (ISO 37301/37001/31000/GDPR) ide kroz taksonomiju, ne kroz polje ovdje."
+    },
+    {
+        "key": "group_termin_osnovno",
+        "title": "Termin - osnovno",
+        "show_in_rest": 1,
+        "fields": [
+            {
+                "key": "field_termin_edukacija",
+                "label": "Edukacija",
+                "name": "edukacija",
+                "type": "post_object",
+                "instructions": "Program na koji se ovaj termin odnosi.",
+                "required": 1,
+                "post_type": ["edukacija"],
+                "taxonomy": [],
+                "allow_null": 0,
+                "multiple": 0,
+                "return_format": "object",
+                "ui": 1
+            },
+            {
+                "key": "field_termin_datum_pocetka",
+                "label": "Datum početka",
+                "name": "datum_pocetka",
+                "type": "date_picker",
+                "required": 1,
+                "display_format": "d. m. Y.",
+                "return_format": "Ymd",
+                "first_day": 1
+            },
+            {
+                "key": "field_termin_datum_zavrsetka",
+                "label": "Datum završetka",
+                "name": "datum_zavrsetka",
+                "type": "date_picker",
+                "instructions": "Prazno = jednodnevni termin.",
+                "required": 0,
+                "display_format": "d. m. Y.",
+                "return_format": "Ymd",
+                "first_day": 1
+            },
+            {
+                "key": "field_termin_vrijeme",
+                "label": "Vrijeme",
+                "name": "vrijeme",
+                "type": "text",
+                "instructions": "npr. \"09:00 do 15:00 h\"",
+                "required": 0
+            },
+            {
+                "key": "field_termin_jezik_predavanja",
+                "label": "Jezik predavanja",
+                "name": "jezik_predavanja",
+                "type": "select",
+                "instructions": "Jezik za OVAJ termin (razlikuje se po terminu, za razliku od jezika materijala/ispita koji je konstantan za program).",
+                "required": 1,
+                "choices": {
+                    "hr": "Hrvatski",
+                    "en": "Engleski"
+                },
+                "default_value": [],
+                "allow_null": 0,
+                "multiple": 0,
+                "ui": 1,
+                "return_format": "value"
+            },
+            {
+                "key": "field_termin_status",
+                "label": "Status prijave",
+                "name": "status",
+                "type": "select",
+                "required": 1,
+                "choices": {
+                    "otvorene": "Otvorene prijave",
+                    "zatvorene": "Zatvorene prijave",
+                    "popunjeno": "Popunjeno"
+                },
+                "default_value": ["otvorene"],
+                "allow_null": 0,
+                "multiple": 0,
+                "ui": 1,
+                "return_format": "value"
+            }
+        ],
+        "location": [
+            [
+                {
+                    "param": "post_type",
+                    "operator": "==",
+                    "value": "termin"
+                }
+            ]
+        ],
+        "menu_order": 0,
+        "position": "normal",
+        "style": "default",
+        "label_placement": "top",
+        "instruction_placement": "label",
+        "hide_on_screen": "",
+        "active": true,
+        "description": "Zamjenjuje termini-repeater. Jedan post ovog tipa = jedan termin jednog programa. Kategorija edukacije (taksonomija) na ovom postu postavlja se automatski kroz planirani sync snippet (korak 5 izgradnje, još nenapisan), ne ručno."
+    },
+    {
+        "key": "group_predavac_osnovno",
+        "title": "Predavač - osnovno",
+        "show_in_rest": 1,
+        "fields": [
+            {
+                "key": "field_predavac_ime_prezime",
+                "label": "Ime i prezime",
+                "name": "ime_prezime",
+                "type": "text",
+                "required": 1
+            },
+            {
+                "key": "field_predavac_titula",
+                "label": "Titula",
+                "name": "titula",
+                "type": "text",
+                "instructions": "npr. \"dr. sc.\"",
+                "required": 0
+            },
+            {
+                "key": "field_predavac_funkcija",
+                "label": "Funkcija/uloga",
+                "name": "funkcija",
+                "type": "text",
+                "instructions": "Slobodan tekst - poslovni naslov (npr. \"Head of Compliance\") ili stručna kvalifikacija (npr. \"CCEP-I\"), ovisno o predavaču.",
+                "required": 0
+            },
+            {
+                "key": "field_predavac_fotografija",
+                "label": "Fotografija",
+                "name": "fotografija",
+                "type": "image",
+                "required": 1,
+                "return_format": "array",
+                "preview_size": "medium",
+                "library": "all"
+            },
+            {
+                "key": "field_predavac_biografija",
+                "label": "Biografija",
+                "name": "biografija",
+                "type": "wysiwyg",
+                "required": 1,
+                "tabs": "all",
+                "toolbar": "basic",
+                "media_upload": 0,
+                "delay": 0
+            }
+        ],
+        "location": [
+            [
+                {
+                    "param": "post_type",
+                    "operator": "==",
+                    "value": "predavac"
+                }
+            ]
+        ],
+        "menu_order": 0,
+        "position": "normal",
+        "style": "default",
+        "label_placement": "top",
+        "instruction_placement": "label",
+        "hide_on_screen": "",
+        "active": true,
+        "description": ""
+    }
+]
