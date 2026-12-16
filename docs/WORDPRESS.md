@@ -224,3 +224,70 @@ Metoda PO DEFAULTU filtrira na `show_in_nav_menus => true` kroz `get_post_types(
 - **Elementor Pro Loop Grid sad STVARNO vidi `termin`/`predavac` kao izvor** - izravan poziv `ElementorPro\Core\Utils::get_public_post_types()` vraća `{"post":"Objave","page":"Stranice","edukacija":"Edukacije","termin":"Termini","predavac":"Predavači"}` - oba nedostajuća CPT-a sad prisutna.
 
 Riješeno, bivše `docs/OPEN-QUESTIONS.md` #32. Elementor predlošci za Edukacije (Single, Loop Item, kalendar) sad se mogu graditi bez prepreka.
+
+- **Pravilo: pročitaj prije upisa, provjeri poslije (16. 12. 2026.).** Prije SVAKOG `update_field`/`wp_update_post`/bilo kojeg write poziva na POSTOJEĆI zapis, prvo pročitati trenutnu vrijednost polja/posta. Nakon upisa, provjeriti da sva OSTALA polja na tom zapisu nisu promijenjena (usporedba sa stanjem prije). Razlog: tijekom pilot migracije edukacija (16. 12. 2026.) jedan poziv za postavljanje fotografije predavača Silvije Vig slučajno je poslao i prazan `biografija: ""`, nakratko izbrisavši njezinu postojeću, opsežnu biografiju - odmah uočeno kroz Novamira AI Activity povijest (`novamira/list-changes`/`get-saved-row`) i vraćeno identično originalu prije ikakve objave, ali bez tog pravila moglo je proći neopaženo. Vrijedi posebno kad se dijeli/ponovno koristi postojeći zapis (npr. Predavač povezan s više edukacija) - nikad ne slati prazan/default placeholder u polje koje već ima vrijednost.
+
+### Status sadržaja: pilot migracija 4 edukacije, DRAFT (16. 12. 2026.)
+
+Preneseno po jedna edukacija iz svake kategorije sa starog weba, kao DRAFT, kroz `novamira/execute-php` (`wp_insert_post`/`update_field`/`wp_set_object_terms`/`set_post_thumbnail` - standardne funkcije, ACF struktura nije dirana). Tekst doslovan, ništa izmišljeno - podaci koji nisu postojali na izvornoj stranici ostavljeni prazni (popis niže).
+
+| Edukacija | Post ID | Izvor | Predavač | Termini | Featured image |
+|---|---|---|---|---|---|
+| Funkcija praćenja usklađenosti (Usklađenost) | 430 | `/funkcija-pracenja-uskladenosti-2/` | 429 Ljerka Kisić Nikolić (novi) | nema - jedini datum (12. 3. 2026.) već prošao | 427 |
+| Novi regulatorni okvir za državna poduzeća (Akademija) | 432 | `/novi-regulatorni-okvir-za-drzavna-poduzeca/` | 431 Ljiljana Hrastinski Jurčec (novi) | nema - jedini datum (27. 11. 2026.) već prošao | nema (izvor bez slike) |
+| Certified ISO 37301 CMS - Lead Implementer (Certifikacije) | 434 | `/iso-37301/` | 433 Silvija Vig (novi) | nema - oba datuma (2.-5. 11. i 9.-12. 11. 2026.) već prošla | 428 |
+| Risk@Work radionica (In-house) | 435 | `/riskwork-radionica/` | nema - stranica ne navodi predavača | nema - nema javnih termina, dogovara se po klijentu | nema |
+
+Nijedan Termin nije kreiran u ovom pilotu - svi datumi s izvornih stranica su prije 16. 12. 2026. (stari web ima zastarjele primjere), ne greška pravila "samo budući datumi". Nijedan Predavač nije duplikat (`acf/list-predavac-posts` prazan prije kreiranja) - sva 3 nova, kreirana kao `draft` (ista razina kao Edukacija, procjena, nije eksplicitno traženo). Slike preuzete i konvertirane u WebP (1280x720, 78KB/53KB, ispod limita) preko `elementor/request-media-upload`.
+
+**Namjerno prazna ACF polja (nedostaje na izvoru, ne izmišljeno):** sve 4 - `oznaka_tag`, `cta_tekst`, `cta_url` (vidi napomenu niže - ovo je sad namjerno, predložak postavlja zadane vrijednosti). Usklađenost (430): `trajanje`. Akademija (432): `komentar_1/2/3`, `predavac.titula`. Certifikacije (434): `program` (stranica nema zaseban odjeljak, potvrđeno ranije u ovom dokumentu), `trajanje`. In-house (435): `program`, `format`, `trajanje`, `cijena`, `cijena_napomena`, `komentar_1/2/3`, nema `predavac` veze.
+
+**Pretpostavke koje treba vlasnik potvrditi:** Featured slike (427/428) su generički marketinški baneri s izvorne stranice, ne osobne fotografije predavača - ispravno jer nijedan pravi headshot predavača nije bio dostupan sa starog weba (fotografije predavača naknadno nađene u `assets-src/`, vidi dopunu niže).
+
+### Dopuna pilot migracije (16. 12. 2026., 2. runda)
+
+- **Kratki opis (`opis_kratki`)** napisan za sve 4 edukacije kao sažetak isključivo postojećeg `post_content` (parafraza, bez novih tvrdnji) - **NACRT, čeka vlasnikov pregled formulacije** prije nego se smatra konačnim:
+  - 430: "Detaljan pregled funkcije praćenja usklađenosti poslovanja, njezinih osnovnih elemenata i koraka potrebnih za učinkovito uvođenje u sustav prema najboljoj praksi."
+  - 432: "Pregled novog regulatornog okvira za državna poduzeća (Zakon o pravnim osobama u vlasništvu RH, Pravilnik o funkciji usklađenosti i povezani propisi), s naglaskom na praktičnu primjenu kroz izradu i usklađivanje internih akata."
+  - 434: "Edukacija za stjecanje stručnosti i vještina u implementaciji, razvoju, primjeni, procjeni, održavanju i poboljšanju sustava upravljanja usklađenošću (CMS) prema normi ISO 37301, s posebnim osvrtom na obveze državnih poduzeća."
+  - 435: "In-house radionica koja vlasnicima rizika i procesa daje konkretna znanja i alate za implementaciju sustava upravljanja usklađenošću (CMS) prema ISO 37301:2021, s fokusom na prepoznavanje, procjenu i upravljanje compliance rizicima."
+- **Fotografije predavača** pronađene u `assets-src/` (stari web ih je imao, nisu bile na pilot stranicama samima) i postavljene na `fotografija` polje: Silvija Vig (433) attachment 437 (1291x1600 WebP, 89KB, dobra kvaliteta). Ljerka Kisić Nikolić (429) attachment 439 (537x640 WebP, 16KB, dobra). **Ljiljana Hrastinski Jurčec (431) attachment 438 (232x176 WebP, 5.3KB) - jedina dostupna u `assets-src/`, niska rezolucija, za kvalitetniju treba tražiti izvan tog direktorija ili pitati vlasnika.**
+- **PECB brošura (434):** vlasnik odobrio hostanje na našem webu - preuzeta s `pecb.com/pdf/brochures/4/iso-37301-lead-implementer_4p.pdf`, uploadana kao attachment 440, povezana na `brosura_pdf`. `pecb_akreditacija` ostaje `true`, nepromijenjeno.
+- **Budući termini - nijedan od 4 pilot programa nema budući termin na `codupo.hr/plan-edukacija/`** (provjereno 16. 12. 2026., bez podudaranja po nazivu) - nijedan Termin CPT nije kreiran. Puni popis programa koji NA TOJ STRANICI imaju budući termin (svi Akademija usklađenosti kategorija, 265 EUR + PDV, online), za vlasnikov odabir pete pilot edukacije:
+  - Upravljanje sukobom interesa - 18. 12. 2026.
+  - Upravljanje antikorupcijskim programom - 21. 1. 2027.
+  - Interni audit funkcije usklađenosti - 22. 1. 2027.
+  - Upravljanje prijavama nepravilnosti, povredama etičkih pravila i zaštitom dostojanstva radnika - 29. 1. 2027.
+  - Izvještavanje o usklađenosti poslovanja u državnim poduzećima - 4. 2. 2027.
+  - Sustav unutarnjih kontrola prema COSO okviru - 12. 2. 2027.
+  - Korporativno upravljanje i Compliance - veljača 2027. (bez točnog datuma)
+- Usput: jedan poziv je slučajno nakratko ispraznio Silvijinu `biografija`, odmah uočeno kroz Novamira AI Activity povijest i vraćeno identično originalu prije ikakve objave - razlog novom pravilu "pročitaj prije, provjeri poslije" upisanom niže u ovom dokumentu.
+
+### Dopuna pilot migracije (16. 12. 2026., 3. runda) - tri dodatne Akademija edukacije + termini
+
+Vlasnik odabrao tri programa s popisa iznad kao dodatni pilot (umjesto samo jednog) - svi kategorija Akademija usklađenosti (term_id 6):
+
+| Edukacija | Post ID | Izvor | Predavač | Termin | Featured image |
+|---|---|---|---|---|---|
+| Upravljanje sukobom interesa | 441 | `/upravljanje-sukobom-interesa/` | 433 Silvija Vig (postojeći, samo povezan, nepromijenjen) | 442, 18. 12. 2026., publish | nema (izvor bez slike) |
+| Upravljanje antikorupcijskim programom u državnim poduzećima | 443 | `/upravljanje-antikorupcijskim-programom-u-drzavnim-poduzecima/` | 433 Silvija Vig (postojeći, samo povezan) | 444, 21. 1. 2027., publish | nema (izvor bez slike) |
+| Sustav unutarnjih kontrola prema COSO okviru | 445 | `/sustav-unutarnjih-kontrola-prema-coso-okviru/` | 433 Silvija Vig (postojeći, samo povezan) | 446, 12. 2. 2027., publish | nema (izvor bez slike) |
+
+Puni naziv edukacije 443 ("...u državnim poduzećima") je dulji od skraćenog radnog naziva - doslovno preuzet s izvora. Nijedan Predavač nije dupliciran - sve tri stranice navode istu Silviju Vig (post 433), samo povezano kroz relationship, njezina polja nisu dirana (naknadno pročitana radi potvrde - `biografija`/`fotografija`/`titula`/`funkcija` identični stanju prije ove runde, novo pravilo primijenjeno).
+
+**`opis_kratki` NACRT - čeka vlasnikov pregled:**
+- 441: "Sažet pregled upravljanja sukobom interesa prema novom standardu ISO 37009:2025 i hrvatskom regulatornom okviru, od prepoznavanja rizika do uspostave cjelovitog sustava prijavljivanja, procjene i praćenja."
+- 443: "Edukacija o uspostavi, provedbi i procjeni učinkovitosti antikorupcijskog programa prema ISO 37001:2025, novom hrvatskom regulatornom okviru i OECD smjernicama, s naglaskom na državna poduzeća."
+- 445: "Pregled uspostave i procjene sustava unutarnjih kontrola prema COSO Internal Control okviru i hrvatskom regulatornom zahtjevu za javni sektor, s fokusom na praktičnu primjenu u državnim poduzećima."
+
+**Prazna ACF polja (sve 3):** `oznaka_tag`, `komentar_1/2/3`, `cta_tekst`, `cta_url` - nijedan izvor ih ne sadrži.
+
+**Pretpostavke na terminima (442/444/446):** `jezik_predavanja` = "hr" (nijedna stranica to eksplicitno ne navodi za termin, pretpostavka na temelju jezika cijele stranice), `status` = "otvorene" (razuman default, nije eksplicitno navedeno).
+
+**Tehnički nalaz - namjenske Novamira abilities za Edukacije/Termine/Predavače.** Uz generički `novamira/execute-php` (`wp_insert_post`/`update_field`), postoje i namjenske, strože tipizirane abilities: `acf/create-edukacija-post`, `acf/create-termin-post`, `acf/view-predavac-post` (vjerojatno i `acf/create-predavac-post`, `acf/update-*`) - interno rade isti WP REST/ACF upis, ali ne mogu slučajno dirati ACF strukturu kao sirovi `execute-php`. `acf/create-edukacija-post` prima taksonomiju `kategorija-edukacije` izravno kao parametar (alternativa `wp_set_object_terms` kroz execute-php). Preporuka ubuduće: koristiti ove namjenske abilities kad postoje, umjesto generičkog `execute-php`, za manji rizik.
+
+Sljedeći koraci: pregled nacrta kratkih opisa (sve 7 edukacija), odobrenje/pregled svih 7 drafta prije daljnje migracije preostalih edukacija, zatim izgradnja Elementor predložaka (Single/Loop Item/kalendar).
+
+**Napomena za fazu Elementor predložaka (16. 12. 2026.), dogovoreno s vlasnikom:**
+- `cta_tekst`/`cta_url` na Edukaciji su SAMO za iznimke - predložak sam postavlja zadanu vrijednost kad polje ostane prazno ("Online prijava" za Usklađenost/Akademija/Certifikacijski, "Zatražite ponudu" za In-house), ne treba ručno popunjavati svaku edukaciju. (Ispravka naziva zadanog teksta - raniji dogovor u ovom dokumentu i u `docs/ACF-EDUKACIJE.md` govorio je o "Prijava", vlasnik je sad precizirao "Online prijava".)
+- Kartice (Loop Item) i Single predložak trebaju zadanu sliku PO KATEGORIJI (Usklađenost/Akademija/Certifikacijski/In-house) kad edukacija nema vlastitu istaknutu sliku - Display Conditions ili dinamički fallback na featured image polju, 4 zadane slike (još ih treba osigurati/odabrati, nisu dio ovog pilota).
