@@ -617,6 +617,15 @@
                 "multiple": 0,
                 "ui": 1,
                 "return_format": "value"
+            },
+            {
+                "key": "field_termin_edukacija_link_cache",
+                "label": "Poveznica edukacije (keš)",
+                "name": "edukacija_link_cache",
+                "type": "url",
+                "instructions": "Automatski popunjava snippet \"CODUPO: sinkronizacija termina\" permalinkom povezane Edukacije, pri svakom spremanju Termina. Ne mijenjati ručno.",
+                "required": 0,
+                "readonly": 1
             }
         ],
         "location": [
@@ -635,7 +644,7 @@
         "instruction_placement": "label",
         "hide_on_screen": "",
         "active": true,
-        "description": "Zamjenjuje termini-repeater. Jedan post ovog tipa = jedan termin jednog programa. Kategorija edukacije (taksonomija) na ovom postu postavlja se automatski kroz planirani sync snippet (korak 5 izgradnje, još nenapisan), ne ručno."
+        "description": "Zamjenjuje termini-repeater. Jedan post ovog tipa = jedan termin jednog programa. Post title i \"edukacija_link_cache\" (poveznica) i kategorija edukacije (taksonomija) na ovom postu postavljaju se automatski kroz snippet \"CODUPO: sinkronizacija termina\" (vidi docs/WORDPRESS.md), ne ručno."
     },
     {
         "key": "group_predavac_osnovno",

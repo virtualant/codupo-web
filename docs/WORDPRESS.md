@@ -286,8 +286,23 @@ Puni naziv edukacije 443 ("...u državnim poduzećima") je dulji od skraćenog r
 
 **Tehnički nalaz - namjenske Novamira abilities za Edukacije/Termine/Predavače.** Uz generički `novamira/execute-php` (`wp_insert_post`/`update_field`), postoje i namjenske, strože tipizirane abilities: `acf/create-edukacija-post`, `acf/create-termin-post`, `acf/view-predavac-post` (vjerojatno i `acf/create-predavac-post`, `acf/update-*`) - interno rade isti WP REST/ACF upis, ali ne mogu slučajno dirati ACF strukturu kao sirovi `execute-php`. `acf/create-edukacija-post` prima taksonomiju `kategorija-edukacije` izravno kao parametar (alternativa `wp_set_object_terms` kroz execute-php). Preporuka ubuduće: koristiti ove namjenske abilities kad postoje, umjesto generičkog `execute-php`, za manji rizik.
 
+**Pravilo za daljnju migraciju Termina kroz kod:** nakon svakog `wp_insert_post`/`update_field` kreiranja Termina kroz `execute-php`, pozvati `codupo_sync_termin( $termin_id )` (definirano u snippetu "CODUPO: sinkronizacija termina", vidi dogovorene iznimke niže) - taj poziv kopira naziv/link/kategoriju iz povezane Edukacije. Snippet je i sam kukan na `save_post_termin` pa bi se trebao pokrenuti automatski, ali eksplicitan poziv odmah nakon kreiranja osigurava da ACF polje `edukacija` već ima vrijednost u istom izvršavanju (izbjegava oslanjanje na redoslijed hookova unutar jednog `execute-php` poziva).
+
 Sljedeći koraci: pregled nacrta kratkih opisa (sve 7 edukacija), odobrenje/pregled svih 7 drafta prije daljnje migracije preostalih edukacija, zatim izgradnja Elementor predložaka (Single/Loop Item/kalendar).
 
 **Napomena za fazu Elementor predložaka (16. 12. 2026.), dogovoreno s vlasnikom:**
 - `cta_tekst`/`cta_url` na Edukaciji su SAMO za iznimke - predložak sam postavlja zadanu vrijednost kad polje ostane prazno ("Online prijava" za Usklađenost/Akademija/Certifikacijski, "Zatražite ponudu" za In-house), ne treba ručno popunjavati svaku edukaciju. (Ispravka naziva zadanog teksta - raniji dogovor u ovom dokumentu i u `docs/ACF-EDUKACIJE.md` govorio je o "Prijava", vlasnik je sad precizirao "Online prijava".)
 - Kartice (Loop Item) i Single predložak trebaju zadanu sliku PO KATEGORIJI (Usklađenost/Akademija/Certifikacijski/In-house) kad edukacija nema vlastitu istaknutu sliku - Display Conditions ili dinamički fallback na featured image polju, 4 zadane slike (još ih treba osigurati/odabrati, nisu dio ovog pilota).
+
+## Code Snippets (dogovorene iznimke, Edukacije)
+
+Plugin "Code Snippets" je instaliran. Dva PHP snippeta, oba `scope: global` (rade i na adminu i na frontendu):
+
+- **"CODUPO: nadolazeći termini"** - hook `elementor/query/nadolazeci_termini` (Elementor Custom Query ID). Filtrira CPT `termin` na objavljene termine s `datum_pocetka >= danas`, sortirano uzlazno po `datum_pocetka`. Koristiti u Elementor Loop Grid/Carousel: Query → Source = Custom, Custom Query ID = `nadolazeci_termini` (kalendar/"najbliži termini" na Naslovnoj).
+- **"CODUPO: sinkronizacija termina"** - definira `codupo_sync_termin( $termin_id )` i `codupo_sync_termine_edukacije( $edukacija_id )`, kukano na `acf/save_post`, `save_post_termin`, `save_post_edukacija`, `transition_post_status`. Pri spremanju/objavi Termina ILI njegove Edukacije kopira iz Edukacije u Termin: naziv (`post_title`), permalink (ACF polje `edukacija_link_cache`, skriveno/readonly, dodano u `docs/acf-import.json`) i taksonomiju `kategorija-edukacije`.
+
+**Ubuduće se oba snippeta dodaju/mijenjaju RUČNO kroz WP Admin → Snippets, od strane vlasnika** - izravan upis u `wp_snippets` preko Novamire/`execute-php` ne koristi se za ovo (vlasnik je prijavio da ne radi pouzdano za njega), iako je prvi pokušaj (snippet "nadolazeći termini", ID 5) tehnički uspio. Claude priprema/pokazuje kod, vlasnik ga kopira u Code Snippets sučelje i aktivira sam.
+
+**Poznat, neriješen trag:** zbog ovog redoslijeda (Claude upisao ID 5 preko Novamire, vlasnik zatim ručno dodao svoju kopiju) postoji duplikat "CODUPO: nadolazeći termini" pod ID 6, trenutno u Trashu (`active: -1`, Code Snippets plugin koristi -1 za "trashed", ne izvršava se) - može se trajno obrisati kad vlasnik stigne, nije hitno jer ne radi ništa dok je u Trashu.
+
+**Testirano 16. 12. 2026.:** `codupo_sync_termin()` pozvan izravno (ne ponovnim spremanjem) za postojeće termine 442/444/446 - sva tri ispravno dobila `post_title` = naziv povezane Edukacije, `edukacija_link_cache` = njezin permalink, kategorija "Akademija usklađenosti". Upit `nadolazeci_termini` simuliran (`do_action` na praznom `WP_Query` pa stvarni `WP_Query` s dobivenim `query_vars`) - vraća točno ta tri termina, uzlazno po datumu (18. 12. 2026. → 21. 1. 2027. → 12. 2. 2027.), `post_status: publish` filtar radi.
