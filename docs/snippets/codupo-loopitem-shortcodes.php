@@ -22,6 +22,10 @@
  *   atomic elementi nemaju Display Conditions niti mogućnost uvjetnog
  *   spajanja dva dynamic taga u jedan tekstualni element (potvrđeno - nema
  *   takvog propa u e-paragraph/e-heading shemi).
+ * - codupo_taxonomy_slug (dodano 17. 12. 2026., Korak 7): skriveni element na
+ *   Kartici termina za JS filtar kalendara na Edukacijama (post 483) - vraća
+ *   SLUG prvog termina taksonomije (ne naziv, za pouzdano podudaranje s JS
+ *   gumbima filtra), gdje codupo_taxonomy_terms vraća čitljiv naziv.
  *
  * Lokal je "hr" pa date_i18n() već vraća ispravne hrvatske nazive mjeseci
  * (npr. "prosinac", "pro") bez ikakvog ručnog mapiranja.
@@ -100,3 +104,17 @@ function codupo_termin_datum_raspon() {
 	return esc_html( date_i18n( 'j. n. Y.', $start_date->getTimestamp() ) );
 }
 add_shortcode( 'codupo_termin_datum_raspon', 'codupo_termin_datum_raspon' );
+
+function codupo_taxonomy_slug( $atts ) {
+	$atts = shortcode_atts( [
+		'taxonomy' => 'kategorija-edukacije',
+	], $atts, 'codupo_taxonomy_slug' );
+
+	$terms = get_the_terms( get_the_ID(), $atts['taxonomy'] );
+	if ( is_wp_error( $terms ) || empty( $terms ) ) {
+		return '';
+	}
+
+	return esc_html( $terms[0]->slug );
+}
+add_shortcode( 'codupo_taxonomy_slug', 'codupo_taxonomy_slug' );

@@ -140,7 +140,7 @@ Usluge: `service-list`, `service-item`, `service-num`, `service-body`, `service-
 
 Edukacije: `event-list`, `card-event`, `event-date`, `event-day`, `event-month`, `event-body`, `event-tag`, `event-title`, `event-meta`
 
-In-house i proof: `inhouse-card`, `inhouse-photo`, `inhouse-body`, `inhouse-title`, `inhouse-text`, `proof`, `stat-row`, `stat-item`, `stat-number`, `stat-label`
+In-house i proof: `inhouse-card`, `inhouse-photo`, `inhouse-body`, `inhouse-title`, `inhouse-text`, `proof`, `stat-row`, `stat-item`, `stat-number`, `stat-label`. **Ispravka 17. 12. 2026.:** `proof-badge`/`proof-badge-img`/`proof-badge-text` (PECB značka na Edukacijama) NISU postojale kao Elementor globalne klase prije ove runde unatoč ranijoj pretpostavci - vidi "Edukacije, glavna stranica" niže gdje su stvorene.
 
 Konferencija i meta: `conference`, `meta-list`, `meta-item`, `meta-dot`
 
@@ -162,15 +162,19 @@ Rješenja (dodano 15. 12. 2026., vidi `docs/WORDPRESS.md`): `card-soon` (modifik
 
 Edukacije, Loop Item predlošci (dodano 16. 12. 2026., Korak 6, vidi `docs/WORDPRESS.md`): `termin-mjesec` (JEDINA nova klasa ove runde - `display:none`, pomoćni skriveni element na Kartici termina koji nosi "mjesec godina." tekst za budući kalendar-naslov skript). Kartica edukacije NIJE dobila novu klasu - u cijelosti izgrađena od postojećih `card-post`/`post-image`/`post-body`/`card-kicker`/`card-title`/`card-text`/`link-arrow`/`link-arrow-mark` (provjereno da već točno odgovaraju potrebnom izgledu prije gradnje). Kartica termina ponovno koristi `card-event`/`event-date`/`event-day`/`event-month`/`event-body`/`event-tag`/`event-title`/`event-meta`/`button-outline` (sve postojale od ranije).
 
+Edukacije, Loop Item predlošci, dopuna 17. 12. 2026. (Korak 7, kalendar filtar): `termin-kategorija` - isti obrazac kao `termin-mjesec` (`display:none`), pomoćni skriveni element na Kartici termina (komponenta 473) koji nosi SLUG taksonomije "Kategorija edukacije" (ne čitljiv naziv) za JS filtar kalendara na Edukacijama. Odvojena klasa od `termin-mjesec` namjerno - da JS selektori `.termin-mjesec`/`.termin-kategorija` ne pokupe pogrešan element.
+
+Edukacije, glavna stranica (dodano 17. 12. 2026., Korak 7, post 483, vidi `docs/WORDPRESS.md`): `page-hero-edukacije` (modifikator, mesh pozadina, isti obrazac kao `page-hero-savjetovanje`/`page-hero-rjesenja`), `search-row`, `month-heading`, `tag-row`, `tag`, `proof-badge`, `proof-badge-img`, `proof-badge-text` (sve CSS vrijednosti preuzete doslovno iz `css/styles.css`).
+
 ## Komponente (Elementor V4 Component, zaseban post tip `elementor_component`)
 
 Komponenta je ponovno upotrebljiv sklop widgeta koji se gradi JEDNOM pa se referencira na bilo koliko mjesta (`<e-component>` s `component_id`) - izmjena na komponenti se odmah odražava posvuda gdje je postavljena. Različito od globalne klase (samo stil) i globalne varijable (samo vrijednost) - komponenta nosi i strukturu i dynamic tagove/shortcodeove.
 
-- **Kartica termina (component_id 473)** - dodano 17. 12. 2026. (Korak 6, vidi `docs/WORDPRESS.md`). Prikazuje jedan Termin: datum (dan + kratica mjeseca), naziv, kategorija + format, raspon datuma + cijena/napomena, gumb "Detalji i prijava". Koristi `card-event`/`event-*`/`button-outline` globalne klase i `termin-mjesec` (vidi niže) + shortcodeove `codupo_taxonomy_terms`/`codupo_acf_date`/`codupo_termin_datum_raspon`.
+- **Kartica termina (component_id 473)** - dodano 17. 12. 2026. (Korak 6, vidi `docs/WORDPRESS.md`). Prikazuje jedan Termin: datum (dan + kratica mjeseca), naziv, kategorija + format, raspon datuma + cijena/napomena, gumb "Detalji i prijava". Koristi `card-event`/`event-*`/`button-outline` globalne klase i `termin-mjesec`/`termin-kategorija` (vidi niže) + shortcodeove `codupo_taxonomy_terms`/`codupo_acf_date`/`codupo_termin_datum_raspon`/`codupo_taxonomy_slug` (potonji dodan 17. 12. 2026., Korak 7, za kalendar filtar na Edukacijama).
 - **Kartica edukacije (component_id 475)** - dodano 17. 12. 2026. Prikazuje jedan program Edukacije: slika, kategorija, naziv, kratki opis, "Saznajte više →". Koristi `card-post`/`post-*`/`card-kicker`/`card-title`/`card-text`/`link-arrow*` globalne klase.
 
 Svaki budući Loop koji prikazuje termine ili edukacije treba koristiti ove dvije komponente, ne graditi karticu ponovno ručno.
 
 ## Nedostaju (za buduće stranice)
 
-Klase iz `docs/STATIC.md` tablice uzoraka koje JOŠ nemaju Elementor globalnu klasu (trebat će ih kad se te stranice grade u WordPressu): `faq-list`/`faq-item`/`faq-question`/`faq-icon`/`faq-answer`, `card-row-duo`, `card-row-scroll`, `tool-visual`, `compare-table`/`compare-row`, `month-heading`, `mockup-form`/`mockup-field`/`mockup-label`/`mockup-input`/`mockup-textarea`/`mockup-check-row`/`mockup-consent`, `search-row`, `form-card`, `link-plain`, `tag-row`/`tag`/`chip-row`/`chip`, `bio-more*`, `book-feature*`. (`page-hero`/`breadcrumb`/`card-soon`/`badge-soon` su sad dodani, vidi gore.)
+Klase iz `docs/STATIC.md` tablice uzoraka koje JOŠ nemaju Elementor globalnu klasu (trebat će ih kad se te stranice grade u WordPressu): `faq-list`/`faq-item`/`faq-question`/`faq-icon`/`faq-answer`, `card-row-duo`, `card-row-scroll`, `tool-visual`, `compare-table`/`compare-row`, `mockup-form`/`mockup-field`/`mockup-label`/`mockup-input`/`mockup-textarea`/`mockup-check-row`/`mockup-consent`, `form-card`, `link-plain`, `chip-row`/`chip`, `bio-more*`, `book-feature*`. (`page-hero`/`breadcrumb`/`card-soon`/`badge-soon` su sad dodani, vidi gore; `month-heading`/`search-row`/`tag-row`/`tag` dodani 17. 12. 2026., vidi "Edukacije, glavna stranica" gore.)

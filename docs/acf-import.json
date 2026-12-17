@@ -194,11 +194,12 @@
         "rewrite": {
             "with_front": "0",
             "hierarchical": "0",
-            "slug": "kategorija-edukacije"
+            "slug": "edukacije"
         },
         "sort": 0,
         "active": true,
-        "napomena_termini": "Termi dodani 16. 12. 2026. preko Novamire nakon uvoza (ne kroz ovaj JSON): Usklađenost (term_id 5), Akademija usklađenosti (6), Certifikacijski programi (7), In-house (8)."
+        "napomena_termini": "Termi dodani 16. 12. 2026. preko Novamire nakon uvoza (ne kroz ovaj JSON): Usklađenost (term_id 5), Akademija usklađenosti (6), Certifikacijski programi (7), In-house (8).",
+        "napomena_rewrite": "rewrite.slug promijenjen 17. 12. 2026. (Korak 7) s 'kategorija-edukacije' na 'edukacije' - vlasnikova potvrda. Arhive 4 kategorija sad na /edukacije/<term-slug>/, ispod kojih više ne postoji nijedna obična stranica (provjereno, vidi docs/SITEMAP.md i docs/REDIRECTS.md - 10 Usklađenost stavki i E-learning su CPT postovi na /edukacija/<slug>/, jednina). Nakon uvoza ovog JSON-a vlasnik mora spremiti Postavke -> Stalne veze da WordPress stvarno osvježi rewrite pravila."
     },
     {
         "key": "taxonomy_certifikacijsko_podrucje",

@@ -28,16 +28,18 @@ Svih 10 URL-ova ovdje dolazi izravno iz hiperlinkova ugrađenih u `Struktura web
 
 | Stari URL | Novi slug | Napomena |
 |---|---|---|
-| `codupo.hr/funkcija-pracenja-uskladenosti-2/` | `/edukacije/funkcija-uskladenosti/` | Match (naslov stranice odgovara) |
-| `codupo.hr/standardi-pravila-i-procedure/` | `/edukacije/standardi-pravila-procedure-uskladenosti/` | Match |
-| `codupo.hr/procjena-i-upravljanje-rizicima/` | `/edukacije/procjena-upravljanje-rizicima-uskladenosti/` | Match |
-| `codupo.hr/pracenje-i-revizija-uskladenosti/` | `/edukacije/pracenje-revizija-uskladenosti/` | Match |
-| `codupo.hr/interna-istraga-radionica/` | `/edukacije/dubinska-analiza-trecih-strana/` | Match - slug je naslijeđen ("Interna istraga, radionica"), ali stvarni naslov/sadržaj stranice je "Dubinska analiza trećih strana" (3rd Party Due Diligence), potpuno odgovara |
-| `codupo.hr/upravljanje-rizikom-korupcije-iso-37001-anti-bribery-management-systems/` | `/edukacije/upravljanje-rizikom-korupcije/` | Match |
-| `codupo.hr/sustav-za-prijavu-nepravilnosti-whistleblowing-management-systems-iso-37002/` | `/edukacije/interni-sustav-prijave-nepravilnosti/` | Match |
-| `codupo.hr/izrada-etickog-kodeksa/` | `/edukacije/izrada-etickog-kodeksa/` | Match - bez `-2` (ta varijanta je zasebna savjetodavna usluga) |
-| `codupo.hr/osnove-etike-i-integriteta-u-funkciji-uskladenosti/` | `/edukacije/napredne-compliance-vjestine/` | Match - slug naslijeđen ("Osnove etike..."), stvarni naslov stranice je "Napredne Compliance vještine" |
-| `codupo.hr/zakon-o-mjerama-ogranicavanja/` | `/edukacije/zastita-dostojanstva-radnika/` | Match - slug naslijeđen ("Zakon o mjerama ograničavanja"), stvarni naslov i sadržaj stranice je "Zaštita dostojanstva radnika" (Zakon o radu čl. 134, imenovanje povjerljivih osoba) |
+| `codupo.hr/funkcija-pracenja-uskladenosti-2/` | `/edukacija/funkcija-uskladenosti/` | Match (naslov stranice odgovara) |
+| `codupo.hr/standardi-pravila-i-procedure/` | `/edukacija/standardi-pravila-procedure-uskladenosti/` | Match |
+| `codupo.hr/procjena-i-upravljanje-rizicima/` | `/edukacija/procjena-upravljanje-rizicima-uskladenosti/` | Match |
+| `codupo.hr/pracenje-i-revizija-uskladenosti/` | `/edukacija/pracenje-revizija-uskladenosti/` | Match |
+| `codupo.hr/interna-istraga-radionica/` | `/edukacija/dubinska-analiza-trecih-strana/` | Match - slug je naslijeđen ("Interna istraga, radionica"), ali stvarni naslov/sadržaj stranice je "Dubinska analiza trećih strana" (3rd Party Due Diligence), potpuno odgovara |
+| `codupo.hr/upravljanje-rizikom-korupcije-iso-37001-anti-bribery-management-systems/` | `/edukacija/upravljanje-rizikom-korupcije/` | Match |
+| `codupo.hr/sustav-za-prijavu-nepravilnosti-whistleblowing-management-systems-iso-37002/` | `/edukacija/interni-sustav-prijave-nepravilnosti/` | Match |
+| `codupo.hr/izrada-etickog-kodeksa/` | `/edukacija/izrada-etickog-kodeksa/` | Match - bez `-2` (ta varijanta je zasebna savjetodavna usluga) |
+| `codupo.hr/osnove-etike-i-integriteta-u-funkciji-uskladenosti/` | `/edukacija/napredne-compliance-vjestine/` | Match - slug naslijeđen ("Osnove etike..."), stvarni naslov stranice je "Napredne Compliance vještine" |
+| `codupo.hr/zakon-o-mjerama-ogranicavanja/` | `/edukacija/zastita-dostojanstva-radnika/` | Match - slug naslijeđen ("Zakon o mjerama ograničavanja"), stvarni naslov i sadržaj stranice je "Zaštita dostojanstva radnika" (Zakon o radu čl. 134, imenovanje povjerljivih osoba) |
+
+**Ispravljeno 17. 12. 2026.:** sve ove slugove promijenila baza iz `/edukacije/` u `/edukacija/` (jednina) - ovih 10 postaju zaseban CPT "Edukacija" post svaki (ne `stranica`), razlog i detalji u `docs/SITEMAP.md` i `docs/WORDPRESS.md`.
 
 ## Edukacije - Akademija usklađenosti i korporativnog upravljanja (12)
 
@@ -76,9 +78,9 @@ Svih 10 URL-ova ovdje dolazi izravno iz hiperlinkova ugrađenih u `Struktura web
 | `codupo.hr/certified-data-protection-officer-2/` | isto | GDPR/DPO područje |
 | `codupo.hr/gdpr-certified-data-protection-officer/` | isto | Certified DPO |
 | `codupo.hr/gdpr-foundation/` | isto | GDPR Foundation |
-| `codupo.hr/summer-e-learning-self-study-certification/` | `/edukacije/e-ucenje-certifikacija/` | Jedina od ove grupe sa zasebnom novom stranicom |
+| `codupo.hr/summer-e-learning-self-study-certification/` | `/edukacija/e-ucenje-certifikacija/` | Jedina od ove grupe sa zasebnom novom stranicom (CPT post, ne arhiva kategorije) |
 
-**Ažurirano 12. 12. 2026.:** isto kao Akademija gore - svaka od 14 razina (Lead Implementer/Lead Auditor/Foundation/Lead Risk Manager/Certified DPO/GDPR Foundation, redovi s "isto" u stupcu "Novi slug") postaje ZASEBAN post s vlastitim URL-om (`područje`/`razina` su ACF polja na tom postu, ne zasebna stranica za samo "područje"). `/edukacije/certifikacijski-programi/` ostaje zbirna pregledna/filter stranica. E-learning je jedina stavka ove grupe koja je VEĆ bila planirana kao zasebna stranica (`/edukacije/e-ucenje-certifikacija/`) - to se ne mijenja, samo se sad modelira i ona kao CPT post poput ostalih, ne kao statična HTML stranica.
+**Ažurirano 12. 12. 2026.:** isto kao Akademija gore - svaka od 14 razina (Lead Implementer/Lead Auditor/Foundation/Lead Risk Manager/Certified DPO/GDPR Foundation, redovi s "isto" u stupcu "Novi slug") postaje ZASEBAN post s vlastitim URL-om (`područje`/`razina` su ACF polja na tom postu, ne zasebna stranica za samo "područje"). `/edukacije/certifikacijski-programi/` ostaje zbirna arhiva kategorije. E-learning je jedina stavka ove grupe koja je VEĆ bila planirana kao zasebna stranica - **ispravljeno 17. 12. 2026.:** slug joj se mijenja iz `/edukacije/e-ucenje-certifikacija/` u `/edukacija/e-ucenje-certifikacija/` (jednina) jer i ona postaje CPT "Edukacija" post, isti razlog kao Usklađenost gore.
 
 ## Edukacije - In-house edukacije (8, referenca teksta)
 
@@ -86,7 +88,7 @@ Svih 10 URL-ova ovdje dolazi izravno iz hiperlinkova ugrađenih u `Struktura web
 |---|---|---|
 | `codupo.hr/riskwork-radionica/` | `/edukacije/in-house-edukacije/` (sadržaj) | |
 | `codupo.hr/uloga-uprave-u-funkciji-uskladenosti/` | isto | Compliance@Work |
-| `codupo.hr/integritet-u-poslovanju-etika-i-donosenje-odluka/` | isto | Integrity@Work |
+| `codupo.hr/integritet-u-poslovanju-etika-i-donosenje-odluka/` | **`/edukacija/ljudska-strana-compliancea/`** (ispravljeno 17. 12. 2026.) | Integrity@Work - jedina od ovih 8 koja je dobila vlastiti CPT "Edukacija" post (post 500, draft), vidi `docs/WORDPRESS.md` |
 | `codupo.hr/sukob-interesa-darovi-gostoprimstvo-i-druge-pogodnosti/` | isto | Ethics@Work |
 | `codupo.hr/deiwork-training/` | isto | DEI@Work |
 | `codupo.hr/anti-corruptionwork/` | isto | Anti-corruption@Work |
