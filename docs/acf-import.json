@@ -626,6 +626,43 @@
                 "instructions": "Automatski popunjava snippet \"CODUPO: sinkronizacija termina\" permalinkom povezane Edukacije, pri svakom spremanju Termina. Ne mijenjati ručno.",
                 "required": 0,
                 "readonly": 1
+            },
+            {
+                "key": "field_termin_format_cache",
+                "label": "Format (keš)",
+                "name": "format_cache",
+                "type": "select",
+                "instructions": "Automatski popunjava snippet \"CODUPO: sinkronizacija termina\" iz polja \"format\" povezane Edukacije (cijena/format su na razini programa, isti za sve termine - dodano radi Elementor Loop Item kartice termina, dinamički tag ne može čitati polje preko Post Object veze). Ne mijenjati ručno.",
+                "required": 0,
+                "choices": {
+                    "online": "Online",
+                    "uzivo": "Uživo",
+                    "hibridno": "Hibridno"
+                },
+                "default_value": [],
+                "allow_null": 1,
+                "multiple": 0,
+                "ui": 1,
+                "return_format": "value",
+                "readonly": 1
+            },
+            {
+                "key": "field_termin_cijena_cache",
+                "label": "Cijena (keš)",
+                "name": "cijena_cache",
+                "type": "number",
+                "instructions": "Automatski popunjava snippet \"CODUPO: sinkronizacija termina\" iz polja \"cijena\" povezane Edukacije. Ne mijenjati ručno.",
+                "required": 0,
+                "readonly": 1
+            },
+            {
+                "key": "field_termin_cijena_napomena_cache",
+                "label": "Napomena uz cijenu (keš)",
+                "name": "cijena_napomena_cache",
+                "type": "text",
+                "instructions": "Automatski popunjava snippet \"CODUPO: sinkronizacija termina\" iz polja \"cijena_napomena\" povezane Edukacije (npr. \"+ PDV\"). Ne mijenjati ručno.",
+                "required": 0,
+                "readonly": 1
             }
         ],
         "location": [
@@ -644,7 +681,7 @@
         "instruction_placement": "label",
         "hide_on_screen": "",
         "active": true,
-        "description": "Zamjenjuje termini-repeater. Jedan post ovog tipa = jedan termin jednog programa. Post title i \"edukacija_link_cache\" (poveznica) i kategorija edukacije (taksonomija) na ovom postu postavljaju se automatski kroz snippet \"CODUPO: sinkronizacija termina\" (vidi docs/WORDPRESS.md), ne ručno."
+        "description": "Zamjenjuje termini-repeater. Jedan post ovog tipa = jedan termin jednog programa. Post title, \"edukacija_link_cache\" (poveznica), kategorija edukacije (taksonomija) i format_cache/cijena_cache/cijena_napomena_cache (keš cijene i formata s Edukacije, za Loop Item karticu termina) na ovom postu postavljaju se automatski kroz snippet \"CODUPO: sinkronizacija termina\" (vidi docs/WORDPRESS.md), ne ručno."
     },
     {
         "key": "group_predavac_osnovno",

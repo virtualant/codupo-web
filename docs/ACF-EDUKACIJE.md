@@ -60,6 +60,12 @@ Zaseban CPT umjesto repeatera. Svaki termin edukacije je zaseban post tipa "Term
 | Vrijeme (npr. "09:00 do 15:00 h") | `vrijeme` | Text | Ne |
 | Jezik predavanja za ovaj termin | `jezik_predavanja` | Select: HR / EN | Da |
 | Status prijave | `status` | Select: otvorene / zatvorene / popunjeno | Da |
+| Poveznica edukacije (keš) | `edukacija_link_cache` | URL, readonly | Ne (automatski) |
+| Format (keš) | `format_cache` | Select: online / uživo / hibridno, readonly | Ne (automatski) |
+| Cijena (keš) | `cijena_cache` | Number, readonly | Ne (automatski) |
+| Napomena uz cijenu (keš) | `cijena_napomena_cache` | Text, readonly | Ne (automatski) |
+
+**Dopuna 16. 12. 2026.:** zadnja četiri polja su keš kopije s povezane Edukacije, popunjava ih isključivo snippet "CODUPO: sinkronizacija termina" (vidi `docs/WORDPRESS.md`), nikad se ne upisuju ručno. `format_cache`/`cijena_cache`/`cijena_napomena_cache` dodani jer Elementorov ACF dynamic tag ne može pročitati polje preko Post Object veze (`edukacija`) - kartica termina treba lokalnu kopiju. `trajanje` i `predavac` namjerno NISU keširani - ne pojavljuju se ni na jednoj `card-event` kartici u statičnom dizajnu.
 
 Post Object je besplatan tip polja. Stvaran primjer koji je ovo oblikovao: "Certified ISO 37301 ... Lead Implementer" 2.-5. 11. 2026. (engleski jezik) i isti program 9.-12. 11. 2026. (hrvatski jezik) - isti program, dva termina koji se razlikuju samo po datumu i jeziku predavanja, dok je cijena ista za oba (zato `cijena`/`format` ostaju na razini Edukacije, ne na Terminu - vidi niže).
 
