@@ -52,6 +52,7 @@ Statična HTML verzija: Naslovna, Rješenja, VoiceUP, IntegrityLine, Edukacije (
 2. Live Results pretraga je izgrađena i popravljena (bila nevidljiva zbog Elementorovog vlastitog `overflow:hidden` na widgetu, sad radi) - vlasnik je ručno dodao oba dijela (Code Snippets + Elementor Custom Code).
 3. Izrada preostalih pojedinačnih Edukacija (12 Akademija, 14 certifikacijskih, 10 Usklađenost, 1 E-learning) - čeka vlasnikov unos/dopuštenje.
 4. Arhiva predložak za 4 kategorije taksonomije (sljedeći veći Elementor korak na Edukacijama).
+   Single predložak edukacije: dizajn s prijavnicom gotov na canvasu (red 11), čeka vlasnikovo odobrenje prije WordPressa (`docs/pages/edukacija-single.md`).
 5. Objava same zbirne stranice Edukacije (483), i dalje draft dok se ne potvrdi da je sve gotovo.
 6. Blog (plan postoji, nije izveden) - preuzimanje stvarnog sadržaja s https://codupo.hr/blog/.
 7. Puni popis otvorenih pitanja i odluka: `docs/OPEN-QUESTIONS.md`.
