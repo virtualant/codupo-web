@@ -166,7 +166,25 @@ Edukacije, Loop Item predlošci, dopuna 17. 12. 2026. (Korak 7, kalendar filtar)
 
 Edukacije, glavna stranica (dodano 17. 12. 2026., Korak 7, post 483, vidi `docs/WORDPRESS.md`): `page-hero-edukacije` (modifikator, mesh pozadina, isti obrazac kao `page-hero-savjetovanje`/`page-hero-rjesenja`), `search-row`, `month-heading`, `tag-row`, `tag`, `proof-badge`, `proof-badge-img`, `proof-badge-text` (sve CSS vrijednosti preuzete doslovno iz `css/styles.css`).
 
+Vlasnikove ručne klase, Naslovna (21.-28. 12. 2026., utvrđeno 28. 12. samo čitanjem, vidi `docs/CHANGELOG.md`). Kit sada ima 160 klasa, nijedna dokumentirana ne nedostaje.
+- `hero-swap`: pilula, flex, na hover pozadina #45b0ab i sjena. Bazna klasa komponenti 670/778.
+- `hero-swap-2`: modifikator uz `hero-swap`, obrub 50px, na hover obrub `#308681 !important`. Koristi ga komponenta 778.
+- `btn-hero-text`: tekst gumba unutar komponenti, font i težina 500.
+- `btn-arrow`: SVG strelica unutar komponenti, max-width 21px, `path{fill:none !important}`.
+- `fill-btn-to-right`: obrub 2px, gradijentno punjenje slijeva na hover. Ide uz `link-arrow` na CTA gumbu `7f27c77`.
+- `box-heading-label`: naslovi kartica Savjetovanja, Edukacija i Rješenja. U kitu je prazna, stil joj daju ugniježđena pravila unutar `card-link`/`link-arrow` (prema tehničkom nalazu u `docs/WORDPRESS.md` takav ugniježđeni descendant obrazac se možda ne kompajlira, nije provjereno u posluženom CSS-u).
+- `nav-fixed`, `nav-hidden`: postoje u kitu od 14. 12. (header, vidi CHANGELOG), ovdje dosad nisu bile popisane.
+
+Ručno izmijenjene definicije postojećih klasa (22.-25. 12., vlasnik, prijašnja vrijednost nije dostupna jer ručne izmjene nisu u Novamirinoj povijesti): `card-row` (sada `display:grid`, 3 stupca, 1 na mobitelu, `width:100%`, umjesto flex + `flex-wrap`), `card-solution` (`justify-content:space-around`, gap na tabletu), `card-link` (na hover `.box-heading-label{color:teal}` i `span{color:rgb(41,41,41)}`), `link-arrow` (`width:200px`, hover varijable), `link-arrow-mark` (20×20, sada se koristi na `e-svg`), `card-title`, `card-text`, `button-light`, `topbar`, `navbar`. Prije izmjene tih klasa pročitati trenutnu definiciju, opisi gore u ovom dokumentu za njih su možda zastarjeli.
+
 ## Komponente (Elementor V4 Component, zaseban post tip `elementor_component`)
+
+**PRAVILO (vlasnik, 28. 12. 2026.): za gumbe se koriste postojeće komponente (670, 778). Nova komponenta gumba ili gumb ručno složen od globalnih klasa (`button-primary` i sl.) samo uz vlasnikovo izričito dopuštenje.**
+
+- **swap-btn (component_id 670)** - vlasnik, 22. 12. 2026., publish. `e-div-block.hero-swap` kao `<a>`, unutar `e-svg.btn-arrow` + `e-heading.btn-hero-text` (span). Overridable propovi: `btn-name` (tekst, zadano "ISTRAŽITE RJEŠENJA") i `btn-link` (zadano post 369 Rješenja). Na Naslovnoj 9 instanci: hero 1 `ec865a5` ("SAVJETODAVNE USLUGE", post 329), hero 2 `8344dd1` (bez overridea), hero 3 `2454521` ("SAZNAJTE VIŠE", /konferencija/), Savjetovanje `8f94899` ("SVE SAVJETODAVNE USLUGE", post 329), Edukacije `47fd5ff` ("KALENDAR EDUKACIJA", /edukacije/#kalendar), Istaknuta edukacija `7e6e33a` ("VIŠE O EDUKACIJI", /edukacije/), Iskustvo `88f907b` ("NAŠE ISKUSTVO", /o-nama/), Konferencija `d81dad7` ("SAZNAJTE VIŠE", /konferencija/), Zašto CODUPO `57345da` ("Upoznajte CODUPO", jedini nije verzalima). Nigdje drugdje. **Nacrt 28. 12. 2026. (nije objavljeno):** `47fd5ff` premješten desno od naslova "Nadolazeće edukacije", `7e6e33a` obrisan i zamijenjen s `97b64713` ("Saznajte više", dinamički `post-url` unutar Loopa na postu 500), nova instanca `e2dee830` ("Pogledajte sve edukacije", /edukacije/). Ukupno 10 instanci u nacrtu.
+- **swap-btn-2 (component_id 778)** - vlasnik, 23. 12. 2026., publish. Ista struktura kao 670, klase `hero-swap hero-swap-2`, zadano "VIŠE O KONFERENCIJI" + post 369. Na Naslovnoj 3 instance u brzom odabiru: `c38c36e` "SAZNAJTE VIŠE", `34a2b30` "POGLEDAJTE EDUKACIJE", `acbdd02` "POGLEDAJTE PROGRAM". Nijedna nema `btn-link` override, pa sve vode na zadani link (Rješenja). Nigdje drugdje.
+- **btn-fill-4 (component_id 818)** - vlasnik, 24. 12. 2026., **draft**. `e-flexbox.button-fill` kao `<a>` na /savjetovanje/, `button-fill-icon` + tekst "Istražite savjetovanje". Nije u uporabi nigdje.
+
 
 Komponenta je ponovno upotrebljiv sklop widgeta koji se gradi JEDNOM pa se referencira na bilo koliko mjesta (`<e-component>` s `component_id`) - izmjena na komponenti se odmah odražava posvuda gdje je postavljena. Različito od globalne klase (samo stil) i globalne varijable (samo vrijednost) - komponenta nosi i strukturu i dynamic tagove/shortcodeove.
 

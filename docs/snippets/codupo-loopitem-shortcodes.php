@@ -27,8 +27,9 @@
  *   SLUG prvog termina taksonomije (ne naziv, za pouzdano podudaranje s JS
  *   gumbima filtra), gdje codupo_taxonomy_terms vraća čitljiv naziv.
  *
- * Lokal je "hr" pa date_i18n() već vraća ispravne hrvatske nazive mjeseci
- * (npr. "prosinac", "pro") bez ikakvog ručnog mapiranja.
+ * Lokal je "hr" pa date_i18n() vraća hrvatske nazive mjeseci (npr. "prosinac",
+ * "pro"). codupo_acf_date se privremeno prebacuje na jezik weba jer bi inače
+ * prijavljeni korisnik s engleskim profilom vidio engleske kratice (28. 12. 2026.).
  *
  * Code Snippets - NOVI zapis (vlasnik dodaje ručno, scope: global).
  * docs/snippets/ je izvor istine - ova datoteka mora odgovarati kodu u WP
@@ -70,7 +71,16 @@ function codupo_acf_date( $atts ) {
 		return '';
 	}
 
-	return esc_html( date_i18n( $atts['format'], $date->getTimestamp() ) );
+	// Uvijek jezik weba (hr), i kad je prijavljeni korisnik u profilu na engleskom
+	// (inače u editoru i za prijavljenog admina piše "Feb" umjesto "velj").
+	// get_locale() ovdje ne pomaže jer vraća već prebačeni jezik korisnika.
+	$switched = switch_to_locale( get_option( 'WPLANG' ) ?: 'hr' );
+	$out      = date_i18n( $atts['format'], $date->getTimestamp() );
+	if ( $switched ) {
+		restore_previous_locale();
+	}
+
+	return esc_html( $out );
 }
 add_shortcode( 'codupo_acf_date', 'codupo_acf_date' );
 
