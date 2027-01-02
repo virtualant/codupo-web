@@ -2,6 +2,30 @@
 
 Najnovije na vrhu. Sažeto - što i zašto, bez dnevnika debugiranja. Tehnički nalaz koji vrijedi ubuduće ide u `docs/WORDPRESS.md` ili `docs/STATIC.md`, ne ovdje.
 
+**30. 12. 2026. (footer, aktivacija)** - Na tabletu se linkovi izbornika koji ne stanu u jedan red više ne prikazuju (`ft-menu`: visina `tap-min`, `overflow: hidden`). Footer 977 objavljen i aktiviran na cijelom webu, Footer 2 (143) ostaje objavljen bez uvjeta kao rezerva. Provjereno uživo na / i /savjetovanje/.
+
+**30. 12. 2026. (footer, 3. runda)** - Footer 977, i dalje nacrt: na tabletu su izbornik i newsletter u istom redu (izbornik se lomi, newsletter fiksne širine, nova varijabla `ft-newsletter-w`). Redovi stupca Kontakt dobili `ft-tap`, pa je razmak jednak kao kod Rješenja. Provjereno na 1280, 820 i 375. Točka povratka: revizija 1015.
+
+**30. 12. 2026. (footer, 2. runda)** - Footer 977, i dalje nacrt: oznaka newslettera promijenjena u "Pretplatite se na newsletter", manja i iznad polja. Tekst o nama smanjen na veličinu običnog teksta, a logo premješten iznad njega i uvećan (`ft-logo-h` 4.5rem). Mreža dobila lijevi i desni stupac (`ft-col-left`, `ft-col-right`), klasa `ft-brand` obrisana. Provjereno na 1280, 820 i 375. Točka povratka: revizija 1014.
+
+**30. 12. 2026. (footer)** - Novi footer po uzoru na PECB izrađen kao zaseban site part 977 (nacrt, bez uvjeta, nije aktivan), sadržaj preuzet iz starog footera 143, koji je preimenovan u "Footer 2" i ostaje aktivan do odobrenja. Newsletter je atomic `e-form` bez akcija (vlasnik povezuje), bijeli PNG logo je attachment 976 (`docs/assets/logo-bijeli.png`), a LinkedIn je preuzet iz headera.
+Nove varijable `c-ink-deep`, `tap-min`, `ft-logo-h` i 27 klasa `ft-*`. Postojeće klase nisu mijenjane. Provjereno na 1280, 820 i 375 (`docs/assets/screens/`). Točka povratka za 977: revizija 1003.
+
+**30. 12. 2026.** - Ulazne animacije centralizirane (vlasnik odobrio pristup s Custom CSS-om i snippetom): 5 globalnih varijabli `anim-*`, klase `anim-up`, `anim-right`, `anim-delay-1` do `-6` i snippet `docs/snippets/codupo-ulazne-animacije.php` (upisuje vlasnik). Sekcija Konferencija (NACRT) prebačena s nativnih interakcija na klase: tekst ulazi odozdo redom, gumb zadnji slijeva, fade + pomak. Test: promjena `anim-duration` djeluje na sve elemente, vraćeno na 600 ms. Pravilo i upute u `CLAUDE.md`, `docs/WORDPRESS.md` i `docs/ELEMENTOR-GLOBALS.md`. Sekcija 8 čeka odluku (#52).
+
+**29. 12. 2026. (5. runda)** - Naslovna (post 155), sekcija Konferencija, NACRT (nije objavljeno): preslagana prema vlasnikovoj slici. Redom su datum i grad, H2 "Compliance konferencija 2027.", podnaslov, opis, tri brojke (290, 35+, 95%) s napomenom i jedan gumb "Saznajte više o konferenciji" (komponenta 670). Drugi gumb i meta stavke su uklonjeni, a ulazne animacije idu redom i samo jednom. Provjereno na 1280, 820 i 375 px. Otvoreno: brojač i gumb pune širine na mobitelu (`docs/OPEN-QUESTIONS.md` #51). Točka povratka: revizija 949.
+
+**29. 12. 2026. (ručno, vlasnik)** - Naslovna (post 155), sekcija "Zašto CODUPO": vlasnik je ručno promijenio padding na sticky fotografiji (`63bd28fe`) zbog sticky ponašanja. Namjerna izmjena, ne vraćati.
+
+**29. 12. 2026. (4. runda)** - Naslovna (post 155), "CODUPO u brojkama", i dalje NACRT: na desktopu naslov povećan na 80 px, okvir s naslovom i opisom je sticky i pri skrolanju klizi do donje linije brojki, a eyebrow "Iskustvo i povjerenje" je izvan okvira, apsolutno pri vrhu sekcije. Tablet i mobitel izgledaju kao prije. Bez Custom CSS-a, provjereno na 1280, 820 i 375 px. Točka povratka: revizija 945.
+
+**29. 12. 2026. (3. runda)** - Naslovna (post 155), "CODUPO u brojkama", i dalje NACRT: ulazne animacije (eyebrow, naslov, opis, 4 brojke s linijama) ponavljaju se pri svakom ulasku u ekran, Counter i dalje broji jednom. Na desktopu veći sadržaj (naslov 60 px, brojke 80 px, opis i oznake 22 px, veći razmaci) i sekcija 40 % viša (540 → 756 px na 1280); tablet i mobitel nepromijenjeni. Uklonjen zaostali Custom CSS s `9999126e`. Provjereno na 1280, 820 i 375 px. Točka povratka: revizija 936.
+
+**29. 12. 2026. (2. runda)** - Naslovna (post 155), "CODUPO u brojkama" (`ddc71268`): vlasnik je objavio prethodnu rundu, a u novom NACRTU (nije objavljeno) dodana je pozadinska fotografija (attachment 932) s tamnim overlayem `c-overlay-start` do `c-overlay-end`, na mobitelu pojačanim dodatnim slojem. Tekst čitljiv, provjereno na 1280, 820 i 375 px. Zatvoren `docs/OPEN-QUESTIONS.md` #51. Točka povratka: revizija 931.
+
+**29. 12. 2026.** - Naslovna (post 155), sekcija "Iskustvo i povjerenje" preuređena u "CODUPO u brojkama" u NACRTU, nije objavljeno: tamna pozadina `c-ink`, lijevo naslov i opis, desno 2x2 brojke (mobitel 1 stupac) s bijelom linijom ispod svake. Nove brojke od vlasnika (4.000+, 25+, 80+, 10+), uklonjeni stari naslov, opis, tri brojke, napomena o referencama i gumb "Naše iskustvo".
+Brojke su V3 Counter (atomic ne postoji), ulazne animacije native interactions. Bez novih globalnih klasa i bez Custom CSS-a. Čeka se pozadinska fotografija (#51) i ručno postavljanje točke kao separatora tisućica. Provjereno na 1280, 820 i 375 px. Točka povratka: revizija 921.
+
 **28. 12. 2026. (5. runda)** - Kartica termina (komponenta 473) preuređena prema vlasnikovim slikama i OBJAVLJENA (vrijedi i na Edukacijama 483). Zelena kategorija/format iznad naslova. Na mobitelu datum i oznake su u prvom redu, a naslov ide preko cijele širine ispod. Na desktopu je kartica kompaktnija (181 → 121 px). Na Naslovnoj (nacrt) uklonjene jednake visine redova i višak prostora ispod popisa.
 Engleske kratice mjeseci ("FEB") vidi samo prijavljeni admin s engleskim profilom. Popravak shortcodea `codupo_acf_date` je u `docs/snippets/codupo-loopitem-shortcodes.php` i čeka vlasnikov ručni upis u Code Snippets.
 

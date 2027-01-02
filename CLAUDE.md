@@ -36,4 +36,5 @@ CODUPO Compliance (CODUPO d.o.o., Zagreb) savjetuje i educira organizacije u pod
 
 - Ne radimo nove stranice (statične ni WordPress) bez izričitog dopuštenja vlasnika - jednu po jednu ili u dogovorenim skupinama.
 - Ne radimo git commit ni push sami - vlasnik je jedini koji radi na repozitoriju i sam upravlja commitovima. Snimke zaslona i provjera pravila i dalje da, samo bez git koraka na kraju.
+- Ulazne animacije se dodaju samo kad Jure to izričito zatraži, i isključivo preko globalnih animacijskih varijabli/klasa iz `docs/ELEMENTOR-GLOBALS.md` (odjeljak "Ulazne animacije"), nikad hardcodiranim vrijednostima. Ako globalna ne pokriva potrebu, javi i predloži novu.
 - U WordPressu, Novamira AI odobrenja (WP admin → Novamira → AI Activity) su vlasnikova odluka - nikad se ne odobravaju/odbijaju samostalno u njegovo ime.

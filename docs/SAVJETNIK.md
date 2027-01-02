@@ -37,7 +37,7 @@ Pregledne stranice po kategoriji su arhive taksonomije (`/edukacije/<term-slug>/
 
 | Stranica | Status |
 |---|---|
-| Header/Footer (site parts) | Objavljeno |
+| Header/Footer (site parts) | Objavljeno. Footer zamijenjen 30. 12. 2026. novim (977, po uzoru na PECB), stari 143 "Footer 2" je neaktivna rezerva |
 | Naslovna (155) | Publish |
 | Savjetovanje (329) | Publish |
 | Rješenja (369) | Publish |

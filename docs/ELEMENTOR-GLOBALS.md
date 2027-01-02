@@ -2,7 +2,7 @@
 
 Popis stanja na WordPress stranici (`codupo.virtualant.hr`), dohvaćen 12. 12. 2026. preko Novamire (`elementor://global-variables`, `elementor://global-classes`, samo čitanje). Ažuriraj ovu datoteku svaki put kad se doda nova globalna varijabla ili klasa - ne izlistavaj ponovno sve preko Novamire, samo dopiši novu stavku.
 
-## Varijable (119 ukupno, sve iz `:root` su pokrivene)
+## Varijable (119 iz `:root`, sve pokrivene, plus 5 animacijskih od 30. 12. 2026.)
 
 Provjereno grep-om nad `css/styles.css` `:root` blokom: svih 119 tokena ima odgovarajuću Elementor globalnu varijablu, nijedan ne nedostaje.
 
@@ -122,6 +122,21 @@ Razmaci i raspored:
 - `z-header | 50 | --z-header`
 - `t-fast | 0.18s | --t-fast`
 
+Ulazne animacije (dodano 30. 12. 2026., samo WordPress, nemaju `:root` token u statičnom CSS-u, vidi odjeljak "Ulazne animacije" niže):
+- `anim-duration | 600ms | size` (id `e-gv-61e97e4`)
+- `anim-ease | ease-out | custom-size` (id `e-gv-aa159fb`)
+- `anim-shift-up | 20px | size` (id `e-gv-1807cf9`)
+- `anim-shift-right | 24px | size` (id `e-gv-a970be8`)
+- `anim-stagger | 100ms | size` (id `e-gv-da3c4d9`)
+
+Footer 977 (dodano 30. 12. 2026., samo WordPress, nemaju `:root` token):
+- `c-ink-deep | #09201F | color` (id `e-gv-62ce175`), pozadina donje trake footera, ista nijansa kao osnova `c-overlay-start`
+- `tap-min | 44px | size` (id `e-gv-79c916a`), najmanja visina dodirnog cilja; u px jer je osnovni font sitea 15 px
+- `ft-logo-h | 4.5rem | size` (id `e-gv-6581dee`), visina logotipa u novom footeru
+- `ft-newsletter-w | 20rem | size` (id `e-gv-ad661c2`), širina newsletter obrasca u gornjoj traci footera na tabletu
+
+**Napomena 30. 12. 2026.:** `gutter` je na webu `0.2rem`, ne `2rem` kako stoji gore. Nije mijenjano, pitanje je u `docs/OPEN-QUESTIONS.md`.
+
 ## Klase (117, trenutno samo Naslovna + header/footer - vidi napomenu)
 
 **Napomena:** ove klase pokrivaju samo ono što Naslovna stranica i header/footer site parts stvarno koriste (odluka iz prvog WordPress kruga - vidi `docs/WORDPRESS.md`). Ne pokrivaju cijelu tablicu uzoraka iz `docs/STATIC.md` - za svaku novu stranicu provjeri ovaj popis prije stvaranja nove klase, i dopiši novu stavku kad napraviš novu klasu.
@@ -152,6 +167,8 @@ Header: `topbar`, `topbar-inner`, `topbar-group`, `topbar-item`, `lang-switch`, 
 
 Footer: `footer-main`, `footer-inner`, `footer-about`, `footer-logo-tile`, `footer-logo`, `footer-text`, `newsletter`, `newsletter-label`, `newsletter-row`, `field-input`, `newsletter-input`, `footer-col`, `footer-heading`, `footer-link`, `footer-line`, `footer-bottom`, `footer-bottom-inner`, `footer-bottom-links`, `footer-small`, `footer-small-link`
 
+Novi footer (post 977, dodano 30. 12. 2026.; stare `footer-*` klase ostaju za Footer 2 i nisu mijenjane, osim što 977 ponovno koristi `footer-link`, `footer-line`, `footer-small`, `footer-small-link`): `ft-inner`, `ft-topbar`, `ft-topbar-inner`, `ft-menu` (sakriven na mobitelu), `ft-tap` (link-kutija, 44 px na tabletu i mobitelu), `ft-newsletter`, `ft-newsletter-label`, `ft-input`, `ft-submit`, `ft-main`, `ft-grid`, `ft-slogan`, `ft-cols`, `ft-col`, `ft-heading`, `ft-col-left`, `ft-col-right`, `ft-logo`, `ft-contact-wrap`, `ft-divider`, `ft-contact`, `ft-contact-item`, `ft-contact-icon`, `ft-contact-text`, `ft-bottom`, `ft-bottom-inner`, `ft-legal`, `ft-social-icon`
+
 Hero (Naslovna, carousel zamjena za slider - vidi `docs/WORDPRESS.md`): `hero-content` (12. 12. 2026.: `max-width` lokalno prebačen na `56rem`, samo na ovoj klasi - dijeljena varijabla `--hero-content-w` ostaje `40rem` jer je koristi i `page-hero-inner` za buduće stranice), `hero-title` (12. 12. 2026.: `font-size` prebačen s `var(--fs-hero)` na `var(--fs-2xl)` radi 2 retka na svim sloganima - `--fs-hero` sad nigdje nije u uporabi), `hero-lead`, `hero-inner`, `hero-slide-base`, `hero-arrow-btn`, `hero-dot`
 
 Ostalo: `container`, `icon-sm`, `icon-lg`, `mockup-tag`, `flex-column` (WP-only tehnička klasa, `flex-direction:column;`, bez gapa - nema ekvivalent u statičnom CSS-u, vidi `docs/WORDPRESS.md` "Ključni tehnički nalaz")
@@ -176,6 +193,49 @@ Vlasnikove ručne klase, Naslovna (21.-28. 12. 2026., utvrđeno 28. 12. samo či
 - `nav-fixed`, `nav-hidden`: postoje u kitu od 14. 12. (header, vidi CHANGELOG), ovdje dosad nisu bile popisane.
 
 Ručno izmijenjene definicije postojećih klasa (22.-25. 12., vlasnik, prijašnja vrijednost nije dostupna jer ručne izmjene nisu u Novamirinoj povijesti): `card-row` (sada `display:grid`, 3 stupca, 1 na mobitelu, `width:100%`, umjesto flex + `flex-wrap`), `card-solution` (`justify-content:space-around`, gap na tabletu), `card-link` (na hover `.box-heading-label{color:teal}` i `span{color:rgb(41,41,41)}`), `link-arrow` (`width:200px`, hover varijable), `link-arrow-mark` (20×20, sada se koristi na `e-svg`), `card-title`, `card-text`, `button-light`, `topbar`, `navbar`. Prije izmjene tih klasa pročitati trenutnu definiciju, opisi gore u ovom dokumentu za njih su možda zastarjeli.
+
+## Ulazne animacije (od 30. 12. 2026.)
+
+Pravilo: animacije samo kad Jure izričito traži, i samo preko ovih globalnih vrijednosti. Nikad ručno upisano trajanje, delay ili pomak na elementu, niti Elementorove interakcije (Motion efekti) za ulazne animacije.
+
+### Od čega se sastoji
+
+| Dio | Gdje | Što radi |
+|---|---|---|
+| Varijable `anim-duration`, `anim-ease`, `anim-shift-up`, `anim-shift-right`, `anim-stagger` | Elementor → Variables (popis gore) | Jedine vrijednosti animacije. Promjena ovdje mijenja sve animirane elemente na webu. |
+| Klasa `anim-up` (`g-92e4b93`) | Global Classes | Fade + pomak odozdo prema gore za `anim-shift-up`. |
+| Klasa `anim-right` (`g-48d63ce`) | Global Classes | Fade + pomak slijeva udesno za `anim-shift-right`. |
+| Klase `anim-delay-1` do `anim-delay-6` (`g-a6dba85`, `g-755c665`, `g-5286a05`, `g-40fe7ea`, `g-6854c0c`, `g-20cf965`) | Global Classes | Kašnjenje = `anim-stagger` × broj (100 do 600 ms). |
+| Snippet "CODUPO: ulazne animacije" | Code Snippets, kod u `docs/snippets/codupo-ulazne-animacije.php` | Sakrije elemente s `anim-up`/`anim-right` i prikaže ih kad uđu u ekran, samo jednom. Bez snippeta se ništa ne animira, sadržaj je samo normalno vidljiv. |
+
+Kako radi iznutra: klasa računa prozirnost i pomak iz pomoćne oznake `--anim-hide` (1 = skriveno, nema = vidljivo). Snippet postavi `--anim-hide: 1` pri učitavanju i makne je kad element uđe u ekran, a `transition` u klasi napravi glatki prijelaz. Snippet ne zna nijednu vrijednost, sve su u varijablama. Prozirnost i pomak su nativna svojstva klase, a samo `transition-*` (u `anim-up`/`anim-right`) i `--anim-delay` (u `anim-delay-*`) su u Custom CSS-u klase, kao ravne linije bez ugniježđenih selektora (ugniježđene preglednik ovdje odbacuje, vidi `docs/WORDPRESS.md`). U editoru, uz "smanji kretanje" u sustavu i bez JS-a elementi su odmah vidljivi.
+
+### Kako animirati novi element (u editoru)
+
+1. Odaberi element (naslov, paragraf, kontejner, cijeli red gumba).
+2. Style → Classes: dodaj `anim-up` (ulazi odozdo) ili `anim-right` (ulazi slijeva).
+3. Za redoslijed dodaj i `anim-delay-1` ... `anim-delay-6`. Prvi element u nizu ostaje bez delay klase, drugi dobiva `anim-delay-1`, treći `anim-delay-2` itd. Ono što treba ući zadnje dobiva najveći broj.
+4. Ne dodavati ništa u Interactions panel elementa i ne upisivati trajanje ili delay ručno.
+5. Spremi i provjeri na stranici (ne u editoru, tamo se namjerno ne animira).
+
+Kroz Novamiru isto: `manage-elements` `update` s `classes: ["anim-up", "anim-delay-2"]` (labele, ne `g-` id).
+
+### Kako promijeniti vrijednost za cijeli web
+
+Elementor → Variables (ili Novamira `manage-global-variable` `update` s id-jem gore):
+- sporije/brže: `anim-duration` (npr. 800ms)
+- drugačiji osjećaj: `anim-ease` (npr. `ease-in-out` ili `cubic-bezier(0.16, 1, 0.3, 1)`)
+- veći/manji pomak: `anim-shift-up`, `anim-shift-right`
+- razmak u nizu: `anim-stagger` (delay klase ga množe)
+
+Provjereno 30. 12. 2026.: `anim-duration` 600 → 1200 ms promijenio je trajanje na svih 7 elemenata sekcije Konferencija odjednom, zatim vraćeno.
+
+Treba li nešto što ovo ne pokriva (npr. animacija koja se ponavlja, pomak udesno-ulijevo, više od 6 razina), ne raditi ručno: predložiti novu varijablu ili klasu i pitati Juru.
+
+### Gdje se koristi
+
+- Naslovna (post 155), sekcija Konferencija: datum `anim-up`; H2, podnaslov, opis, brojke i napomena `anim-up` + `anim-delay-1` do `-5`; red gumba `ccdd120` `anim-right` + `anim-delay-6`.
+- Sekcija "CODUPO u brojkama" još ima stare nativne interakcije (ponavljaju se, pomak 100 px), čeka odluku, vidi `docs/OPEN-QUESTIONS.md` #52.
 
 ## Komponente (Elementor V4 Component, zaseban post tip `elementor_component`)
 
